@@ -1,0 +1,4076 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>كيف يتحرك جسمنا: العظام والعضلات | How Our Body Moves: Bones &amp; Muscles</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #157f4b;
+      --positive-bg: #e6f7ee;
+      --warning: #b85600;
+      --warning-bg: #fff4e5;
+      --error-bg: #fdecec;
+      --sky-bg: #e6f6fc;
+      --grape-bg: #f1eaf9;
+      --pink-bg: #fdeaf5;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* 3D Pixar Studio & Anatomy Material Tokens */
+      --stage-bg-top: #f3e8ff;
+      --stage-bg-bottom: #fff6fb;
+      --stage-floor: #efe3f7;
+      --stage-ring: #d9bfe8;
+      --bone-ivory: #fff6e8;
+      --bone-shadow: #e6d5be;
+      --muscle-active: #d92662;
+      --muscle-relaxed: #f28ba8;
+      --muscle-tendon: #f7eef5;
+      --joint-glow: #00a8e8;
+      --skin-shell: #ffdcc8;
+      --char-suit: #7c52aa;
+      --char-accent: #0096cc;
+      --char-shoe: #c2207f;
+      --light-key: #fff5e6;
+      --light-sky: #dff4ff;
+      --light-ground: #e5d2eb;
+      --light-rim: #4cc9f0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Style effects */
+      --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 12px 30px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.16);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.16);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Bilingual Text Utilities */
+    .en-sub {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    body[data-lang-mode="ar"] .en-sub,
+    body[data-lang-mode="ar"] .en-inline {
+      display: none;
+    }
+    body[data-lang-mode="en"] .ar-main {
+      display: none;
+    }
+    body[data-lang-mode="en"] .en-sub {
+      color: var(--on-surface);
+      font-size: 1.05em;
+    }
+
+    /* Header & Top Nav */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 38px;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .seg-btn:hover:not([aria-pressed="true"]) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Typography & Headings */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--grape-bg);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Hero Section */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 46px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover { background: var(--pink-bg); }
+
+    /* Hero 3-Pillar Mini Cards */
+    .pillar-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .pillar-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .pillar-card:nth-child(1) { background: var(--pink-bg); box-shadow: var(--shadow-pink); }
+    .pillar-card:nth-child(2) { background: var(--sky-bg); box-shadow: var(--shadow-sky); }
+    .pillar-card:nth-child(3) { background: var(--grape-bg); box-shadow: var(--shadow-grape); }
+    .pillar-card:hover { transform: var(--lift); }
+
+    .pillar-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Section Containers & Cards */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .card.interactive:hover { transform: var(--lift); }
+
+    /* 3D Cinematic Stage Panels */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .stage-panel {
+      background: linear-gradient(160deg, var(--stage-bg-top), var(--stage-bg-bottom));
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      min-height: 410px;
+      height: 430px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, var(--surface-container-low), var(--stage-bg-top));
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .canvas-wrap:active { cursor: grabbing; }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hud-badge {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      box-shadow: var(--shadow-sky);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .control-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Slider & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    textarea {
+      border-radius: var(--rounded);
+      min-height: 76px;
+      resize: vertical;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+    }
+
+    /* Telemetry Muscle Cards */
+    .muscle-meter {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .muscle-meter[data-state="contracted"] {
+      background: var(--pink-bg);
+    }
+    .muscle-meter[data-state="relaxed"] {
+      background: var(--sky-bg);
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .status-chip.contracted {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .status-chip.relaxed {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.sky {
+      background: var(--tertiary);
+    }
+
+    /* Glossary Filter & Cards */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .glossary-art {
+      width: 100%;
+      height: 120px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      width: fit-content;
+    }
+
+    /* Interactive Anatomical Diagrams */
+    .diagram-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .diagram-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-hotspot:hover { opacity: 0.88; }
+
+    .hotspot-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); border-color: var(--primary); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    table.styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    table.styled-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      text-align: start;
+      padding: var(--space-md);
+      font-size: var(--label-size);
+    }
+    table.styled-table th:first-child { border-start-start-radius: var(--rounded); }
+    table.styled-table th:last-child { border-start-end-radius: var(--rounded); }
+    table.styled-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+    table.styled-table tbody tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Exercise Hub */
+    .score-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .kpi-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .kpi-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exercise-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .exercise-section:nth-of-type(even) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .q-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      text-align: start;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .opt-btn:hover { transform: var(--pop-scale); border-color: var(--primary); }
+    .opt-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .opt-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.visible { display: flex; }
+    .feedback-box.ok { background: var(--positive-bg); color: var(--on-surface); }
+    .feedback-box.bad { background: var(--error-bg); color: var(--on-surface); }
+    .feedback-box.model { background: var(--surface-container-low); box-shadow: var(--shadow-grape); }
+
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .footer-note {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 880px) {
+      .hero-panel,
+      .studio-grid,
+      .diagram-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .canvas-wrap {
+        min-height: 340px;
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .exercise-section {
+        padding: var(--space-lg);
+      }
+      .canvas-wrap {
+        min-height: 300px;
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-lang-mode="bilingual">
+
+  <div class="page-grid">
+
+    <!-- Header Navigation & Language Switcher -->
+    <header class="site-header">
+      <div class="brand-mark">
+        <span class="brand-pill">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span class="ar-main">استوديو العلوم ثلاثي الأبعاد</span>
+          <bdi dir="ltr" class="en-inline">3D Science Studio</bdi>
+        </span>
+      </div>
+
+      <nav class="nav-pills" aria-label="أقسام الموقع / Page Sections">
+        <a class="nav-pill" href="#arm-lab">
+          <i data-lucide="dumbbell" aria-hidden="true"></i>
+          <span class="ar-main">مختبر الذراع 3D</span>
+          <bdi dir="ltr" class="en-inline">3D Arm Lab</bdi>
+        </a>
+        <a class="nav-pill" href="#glossary">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span class="ar-main">القاموس المصور</span>
+          <bdi dir="ltr" class="en-inline">Glossary</bdi>
+        </a>
+        <a class="nav-pill" href="#diagrams">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span class="ar-main">المخططات</span>
+          <bdi dir="ltr" class="en-inline">Diagrams</bdi>
+        </a>
+        <a class="nav-pill" href="#motion-stage">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          <span class="ar-main">الركض والقفز 3D</span>
+          <bdi dir="ltr" class="en-inline">Run &amp; Jump</bdi>
+        </a>
+        <a class="nav-pill" href="#exercises">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span class="ar-main">التمارين الشاملة</span>
+          <bdi dir="ltr" class="en-inline">Exercises</bdi>
+        </a>
+      </nav>
+
+      <div class="segmented" role="group" aria-label="لغة العرض / Display Language">
+        <button type="button" class="seg-btn" data-lang="bilingual" aria-pressed="true" onclick="setLanguageMode('bilingual')">
+          عربي + English
+        </button>
+        <button type="button" class="seg-btn" data-lang="ar" aria-pressed="false" onclick="setLanguageMode('ar')">
+          عربي فقط
+        </button>
+        <button type="button" class="seg-btn" data-lang="en" aria-pressed="false" onclick="setLanguageMode('en')">
+          English Only
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Panel -->
+    <section class="hero-panel" aria-labelledby="hero-heading">
+      <div>
+        <span class="kicker">
+          <i data-lucide="film" aria-hidden="true"></i>
+          <span class="ar-main">رحلة سينمائية تفاعلية في الجهاز العضلي الهيكلي</span>
+          <bdi dir="ltr" class="en-inline">Interactive 3D Musculoskeletal Journey</bdi>
+        </span>
+        <h1 id="hero-heading" class="display">
+          <span class="ar-main">كيف يتحرك <em>جسمنا</em>: العظام والعضلات</span>
+          <span class="en-sub" style="font-size: 0.58em; margin-top: var(--space-sm);">How Our Body Moves: Bones &amp; Muscles</span>
+        </h1>
+        <p class="section-lede" style="margin-top: var(--space-md);">
+          <span class="ar-main">اكتشف كيف تتعاون العظام الصلبة والمفاصل المرنة والعضلات التي تنقبض وترتخي في أزواج متقابلة لتصنع كل حركة في حياتنا؛ من ثني الذراع وبسطها إلى الركض والقفز!</span>
+          <span class="en-sub">Discover how rigid bones, flexible joints, and muscles contracting and relaxing in opposing pairs work together to create every movement—from bending and straightening your arm to running and jumping!</span>
+        </p>
+
+        <div class="hero-actions">
+          <a href="#arm-lab" class="btn btn-primary">
+            <i data-lucide="play" aria-hidden="true"></i>
+            <span class="ar-main">جرّب حركة الذراع ثلاثية الأبعاد</span>
+            <bdi dir="ltr" class="en-inline">Launch 3D Arm Lab</bdi>
+          </a>
+          <a href="#exercises" class="btn btn-secondary">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span class="ar-main">ابدأ التمارين العشرة الشاملة</span>
+            <bdi dir="ltr" class="en-inline">Start 10 Exercise Types</bdi>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="pillar-stack">
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="8" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              <circle cx="24" cy="14" r="7" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              <circle cx="46" cy="46" r="8" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              <circle cx="40" cy="50" r="7" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              <path d="M21 21L43 43" stroke="var(--on-surface)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M21 21L43 43" stroke="var(--bone-ivory)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>
+              <span class="ar-main">1. العظام (الهيكل الصلب)</span>
+              <span class="en-sub">1. Bones (Rigid Support Frame)</span>
+            </strong>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">تعطي الجسم شكله وتدعمه وتتحرك عندما تسحبها العضلات.</span>
+              <span class="en-sub">Give the body shape and support, moving when pulled by muscles.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="14" fill="var(--tertiary)" opacity="0.28"/>
+              <circle cx="32" cy="32" r="9" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3"/>
+              <path d="M12 32H21M43 32H52" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>
+              <span class="ar-main">2. المفاصل (نقاط الالتقاء)</span>
+              <span class="en-sub">2. Joints (Meeting Points)</span>
+            </strong>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">مواضع التقاء العظام التي تسمح بالثني والبسط والحركة بسلاسة.</span>
+              <span class="en-sub">Places where bones meet, allowing bending, straightening, and smooth motion.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="32" rx="20" ry="11" transform="rotate(-35 32 32)" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+              <path d="M24 38C28 32 34 26 40 24" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>
+              <span class="ar-main">3. العضلات (محركات السحب)</span>
+              <span class="en-sub">3. Muscles (Pulling Engines)</span>
+            </strong>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">تنقبض وتبرز لسحب العظام، وترتخي وتستطيل في أزواج متقابلة.</span>
+              <span class="en-sub">Contract and bulge to pull bones, and relax and lengthen in opposing pairs.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 3D Arm Lab -->
+    <section id="arm-lab" class="section-block" aria-labelledby="arm-lab-title">
+      <div>
+        <span class="kicker">
+          <i data-lucide="box" aria-hidden="true"></i>
+          <span class="ar-main">المختبر التفاعلي الأول — نموذج بيكسار ثلاثي الأبعاد</span>
+          <bdi dir="ltr" class="en-inline">Interactive 3D Lab 1 — Arm Biomechanics</bdi>
+        </span>
+        <h2 id="arm-lab-title" class="section-title">
+          <span class="ar-main">تعاون <em>البايسبس</em> والترايسبس عند ثني الذراع وبسطها</span>
+          <span class="en-sub">How Biceps &amp; Triceps Work Together During Arm Flexion &amp; Extension</span>
+        </h2>
+        <p class="section-lede">
+          <span class="ar-main">حرّك المنزلق أو اضغط أزرار الثني والبسط لتشاهد كيف تنقبض عضلة وتتصلب وتبرز بينما ترتخي العضلة المقابلة وتلين وتستطيل. يمكنك سحب المشهد ثلاثي الأبعاد لتدويره من جميع الزوايا!</span>
+          <span class="en-sub">Drag the slider or press Bend / Straighten to watch one muscle contract, harden, and bulge while the opposing muscle relaxes, softens, and lengthens. Drag the 3D scene to orbit around the arm!</span>
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- 3D Arm Viewport -->
+        <div class="stage-panel">
+          <div class="stage-hud">
+            <span class="hud-badge">
+              <i data-lucide="move-3d" aria-hidden="true"></i>
+              <span class="ar-main">اسحب للتدوير 360°</span>
+              <bdi dir="ltr" class="en-inline">Drag to Orbit 3D</bdi>
+            </span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="chip-btn" id="btn-arm-skin" aria-pressed="true" onclick="toggleArmSkin()">
+                <span class="ar-main">غلاف الذراع الشفاف</span>
+                <bdi dir="ltr" class="en-inline">Translucent Skin</bdi>
+              </button>
+              <button type="button" class="chip-btn" id="btn-arm-auto" aria-pressed="false" onclick="toggleArmAuto()">
+                <span class="ar-main">حركة سينمائية تلقائية</span>
+                <bdi dir="ltr" class="en-inline">Auto Cinema Loop</bdi>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="arm-canvas-wrap" aria-label="نموذج ثلاثي الأبعاد لحركة الذراع / 3D Arm Movement Model">
+            <canvas id="arm-canvas"></canvas>
+          </div>
+
+          <div class="stage-hud">
+            <span class="hud-badge">
+              <span class="ar-main">الزاوية عند مفصل المرفق:</span>
+              <bdi dir="ltr" class="en-inline">Elbow Angle:</bdi>
+              <strong id="arm-angle-readout" style="color: var(--primary);">45°</strong>
+            </span>
+            <span class="hud-badge" id="arm-phase-badge">
+              <span class="ar-main">حالة انتقالية متوازنة</span>
+              <bdi dir="ltr" class="en-inline">Mid Transition</bdi>
+            </span>
+          </div>
+        </div>
+
+        <!-- Arm Controls & Live Muscle Telemetry -->
+        <div class="control-panel">
+          <div class="field-group">
+            <label for="arm-slider" class="field-label">
+              <span>
+                <span class="ar-main">تحكم في زاوية ثني وبسط الذراع</span>
+                <bdi dir="ltr" class="en-inline">Arm Flexion / Extension</bdi>
+              </span>
+              <span id="arm-percent-text" style="color: var(--primary);">35%</span>
+            </label>
+            <input type="range" id="arm-slider" min="0" max="130" value="45" oninput="setArmAngleFromSlider(this.value)">
+          </div>
+
+          <div class="inline-row">
+            <button type="button" class="btn btn-primary" style="flex: 1;" onclick="animateArmPreset(125)">
+              <i data-lucide="arrow-up-circle" aria-hidden="true"></i>
+              <span>
+                <span class="ar-main">ثني الذراع</span>
+                <bdi dir="ltr" class="en-inline">Bend Arm</bdi>
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="animateArmPreset(5)">
+              <i data-lucide="arrow-down-circle" aria-hidden="true"></i>
+              <span>
+                <span class="ar-main">بسط الذراع</span>
+                <bdi dir="ltr" class="en-inline">Straighten</bdi>
+              </span>
+            </button>
+          </div>
+
+          <!-- Biceps Live Card -->
+          <div class="muscle-meter" id="biceps-meter" data-state="relaxed">
+            <div class="meter-header">
+              <div>
+                <strong>
+                  <span class="ar-main">العضلة الداخلية (الأمامية): البايسبس</span>
+                  <span class="en-sub">Inner / Front Muscle: Biceps</span>
+                </strong>
+              </div>
+              <span class="status-chip relaxed" id="biceps-chip">مرتخية / Relaxed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="biceps-bar" style="width: 35%;"></div>
+            </div>
+            <div id="biceps-desc" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">ترتخي وتلين وتستطيل عندما تنبسط الذراع.</span>
+              <span class="en-sub">Relaxes, softens, and lengthens as the arm straightens.</span>
+            </div>
+          </div>
+
+          <!-- Triceps Live Card -->
+          <div class="muscle-meter" id="triceps-meter" data-state="contracted">
+            <div class="meter-header">
+              <div>
+                <strong>
+                  <span class="ar-main">العضلة الخارجية (الخلفية): الترايسبس</span>
+                  <span class="en-sub">Outer / Back Muscle: Triceps</span>
+                </strong>
+              </div>
+              <span class="status-chip contracted" id="triceps-chip">منقبضة / Contracted</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill sky" id="triceps-bar" style="width: 65%;"></div>
+            </div>
+            <div id="triceps-desc" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">تنقبض وتتصلب وتبرز لتسحب الساعد إلى الأسفل عند البسط.</span>
+              <span class="en-sub">Contracts, hardens, and bulges to pull the forearm straight.</span>
+            </div>
+          </div>
+
+          <!-- Scientific Law Callout -->
+          <div class="detail-box" style="background: var(--grape-bg);">
+            <strong style="color: var(--secondary);">
+              <span class="ar-main">القاعدة الذهبية للحركة:</span>
+              <bdi dir="ltr" class="en-inline">Golden Rule of Muscle Pairs:</bdi>
+            </strong>
+            <span class="ar-main" style="font-size: var(--label-size);">العضلات تسحب العظام ولا تدفعها أبداً؛ لذا تعمل في أزواج متقابلة: عندما تنقبض إحداهما، ترتخي الأخرى دائماً!</span>
+            <span class="en-sub" style="font-size: var(--label-size);">Muscles pull bones and never push them; therefore they work in opposing pairs—when one contracts, the other always relaxes!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Table of Arm Flexion vs Extension -->
+      <div class="table-card">
+        <h3 style="margin: 0 0 var(--space-md) 0;">
+          <span class="ar-main">مقارنة سريعة: الذراع عند الثني مقابل الذراع عند البسط</span>
+          <span class="en-sub">Quick Comparison: Arm Bending (Flexion) vs. Straightening (Extension)</span>
+        </h3>
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>
+                <span class="ar-main">الجزء / العضلة</span>
+                <span class="en-sub">Part / Muscle</span>
+              </th>
+              <th>
+                <span class="ar-main">عند ثني الذراع (Flexion)</span>
+                <span class="en-sub">When Bending the Arm</span>
+              </th>
+              <th>
+                <span class="ar-main">عند بسط الذراع (Extension)</span>
+                <span class="en-sub">When Straightening the Arm</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>
+                  <span class="ar-main">العضلة الداخلية (البايسبس)</span>
+                  <span class="en-sub">Inner Muscle (Biceps)</span>
+                </strong>
+              </td>
+              <td>
+                <span class="ar-main"><strong>تنقبض</strong> وتقصر وتتصلب وتبرز للأعلى لتسحب عظمة الساعد.</span>
+                <span class="en-sub"><strong>Contracts</strong>, shortens, hardens, and bulges upward to pull the forearm bone.</span>
+              </td>
+              <td>
+                <span class="ar-main"><strong>ترتخي</strong> وتلين وتستطيل وتقل سماكتها.</span>
+                <span class="en-sub"><strong>Relaxes</strong>, softens, and lengthens.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>
+                  <span class="ar-main">العضلة الخارجية (الترايسبس)</span>
+                  <span class="en-sub">Outer Muscle (Triceps)</span>
+                </strong>
+              </td>
+              <td>
+                <span class="ar-main"><strong>ترتخي</strong> وتلين وتستطيل.</span>
+                <span class="en-sub"><strong>Relaxes</strong>, softens, and lengthens.</span>
+              </td>
+              <td>
+                <span class="ar-main"><strong>تنقبض</strong> وتقصر وتتصلب وتبرز لتعيد الساعد مستقيماً.</span>
+                <span class="en-sub"><strong>Contracts</strong>, shortens, hardens, and bulges to pull the arm straight.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>
+                  <span class="ar-main">مفصل المرفق</span>
+                  <span class="en-sub">Elbow Joint</span>
+                </strong>
+              </td>
+              <td>
+                <span class="ar-main">ينثني وتقل الزاوية بين العضد والساعد.</span>
+                <span class="en-sub">Bends; the angle between upper arm and forearm decreases.</span>
+              </td>
+              <td>
+                <span class="ar-main">ينبسط وتستقيم الذراع لتصبح الزاوية مفتوحة.</span>
+                <span class="en-sub">Straightens; the arm extends into an open alignment.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Illustrated Bilingual Glossary -->
+    <section id="glossary" class="section-block" aria-labelledby="glossary-title">
+      <div>
+        <span class="kicker">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span class="ar-main">القاموس اللغوي المصور ثنائي اللغة</span>
+          <bdi dir="ltr" class="en-inline">Illustrated Bilingual Glossary</bdi>
+        </span>
+        <h2 id="glossary-title" class="section-title">
+          <span class="ar-main">مفاهيم ومصطلحات <em>الحركة</em> بالصورة والشرح</span>
+          <span class="en-sub">Core Movement Concepts &amp; Terms Illustrated</span>
+        </h2>
+        <p class="section-lede">
+          <span class="ar-main">تصفح جميع المصطلحات الأساسية بالعربية والإنجليزية مع رسوم توضيحية ثلاثية الأبعاد مبسطة؛ يمكنك التصفية حسب الفئة أو البحث عن أي مصطلح.</span>
+          <span class="en-sub">Browse every core concept in Arabic and English with custom 3D-style vector illustrations. Filter by category or search any term.</span>
+        </p>
+      </div>
+
+      <div class="filter-row">
+        <div class="segmented" role="group" aria-label="تصفية القاموس / Glossary Filter">
+          <button type="button" class="seg-btn" data-gcat="all" aria-pressed="true" onclick="filterGlossary('all')">
+            <span class="ar-main">الكل (12)</span>
+            <bdi dir="ltr" class="en-inline">All</bdi>
+          </button>
+          <button type="button" class="seg-btn" data-gcat="structure" aria-pressed="false" onclick="filterGlossary('structure')">
+            <span class="ar-main">التراكيب</span>
+            <bdi dir="ltr" class="en-inline">Structures</bdi>
+          </button>
+          <button type="button" class="seg-btn" data-gcat="mechanics" aria-pressed="false" onclick="filterGlossary('mechanics')">
+            <span class="ar-main">الآلية والعضلات</span>
+            <bdi dir="ltr" class="en-inline">Mechanics</bdi>
+          </button>
+          <button type="button" class="seg-btn" data-gcat="actions" aria-pressed="false" onclick="filterGlossary('actions')">
+            <span class="ar-main">الحركات</span>
+            <bdi dir="ltr" class="en-inline">Movements</bdi>
+          </button>
+        </div>
+
+        <div class="field-group search-box">
+          <label for="glossary-search" class="field-label">
+            <span>
+              <span class="ar-main">ابحث في القاموس</span>
+              <bdi dir="ltr" class="en-inline">Search Glossary</bdi>
+            </span>
+          </label>
+          <input type="text" id="glossary-search" placeholder="مثال: البايسبس / Biceps / المفصل..." oninput="searchGlossary(this.value)">
+        </div>
+      </div>
+
+      <div class="card-grid" id="glossary-grid"></div>
+    </section>
+
+    <!-- Section 3: Interactive Anatomical Diagrams -->
+    <section id="diagrams" class="section-block" aria-labelledby="diagrams-title">
+      <div>
+        <span class="kicker">
+          <i data-lucide="scan" aria-hidden="true"></i>
+          <span class="ar-main">الرسوم والمخططات التوضيحية التفاعلية</span>
+          <bdi dir="ltr" class="en-inline">Interactive Anatomical Schematics</bdi>
+        </span>
+        <h2 id="diagrams-title" class="section-title">
+          <span class="ar-main">مخطط <em>العظام والعضلات والمفاصل</em> التفاعلي</span>
+          <span class="en-sub">Interactive Bones, Muscles &amp; Joints Schematics</span>
+        </h2>
+        <p class="section-lede">
+          <span class="ar-main">اضغط على أي جزء في المخطط التوضيحي أو من الأزرار أسفله لقراءة دوره الدقيق في حركة الذراع وحركة الجسم الكاملة.</span>
+          <span class="en-sub">Click any part on the schematic diagram or its buttons below to inspect its exact role in arm and full-body movement.</span>
+        </p>
+      </div>
+
+      <div class="diagram-split">
+        <div class="diagram-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <strong>
+              <span class="ar-main">مخطط ثني وبسط الذراع (البايسبس والترايسبس)</span>
+              <span class="en-sub">Arm Flexion vs. Extension Schematic</span>
+            </strong>
+            <span class="tag-pill">
+              <span class="ar-main">تفاعلي — اضغط للاستكشاف</span>
+              <bdi dir="ltr" class="en-inline">Click to Inspect</bdi>
+            </span>
+          </div>
+
+          <svg viewBox="0 0 680 340" width="100%" role="img" aria-label="مخطط تفاعلي لحركة الذراع عند الثني والبسط" style="background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-sm);">
+            <!-- Left Panel: Arm Bending (Flexion) -->
+            <g>
+              <rect x="16" y="16" width="312" height="308" rx="22" fill="var(--surface-container-low)"/>
+              <text x="172" y="46" text-anchor="middle" font-weight="800" font-size="16" fill="var(--primary)">ثني الذراع / Arm Bending</text>
+
+              <!-- Humerus Bone -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('humerus')">
+                <line x1="115" y1="88" x2="115" y2="232" stroke="var(--on-surface)" stroke-width="20" stroke-linecap="round"/>
+                <line x1="115" y1="88" x2="115" y2="232" stroke="var(--bone-ivory)" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="115" cy="85" r="13" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              </g>
+
+              <!-- Forearm Bones (Bent Upward) -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('forearm')">
+                <line x1="118" y1="234" x2="245" y2="152" stroke="var(--on-surface)" stroke-width="16" stroke-linecap="round"/>
+                <line x1="118" y1="234" x2="245" y2="152" stroke="var(--bone-ivory)" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="256" cy="145" r="14" fill="var(--skin-shell)" stroke="var(--on-surface)" stroke-width="3"/>
+              </g>
+
+              <!-- Biceps Contracted (Bulging!) -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('biceps_flex')">
+                <path d="M126 105 C172 118, 178 182, 146 212" fill="none" stroke="var(--on-surface)" stroke-width="3"/>
+                <ellipse cx="148" cy="155" rx="24" ry="44" transform="rotate(-12 148 155)" fill="var(--muscle-active)" stroke="var(--on-surface)" stroke-width="3"/>
+                <path d="M142 130 C150 146, 150 166, 143 182" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <text x="234" y="92" text-anchor="middle" font-weight="800" font-size="13" fill="var(--primary)">البايسبس: تنقبض وتبرز</text>
+                <text x="234" y="110" text-anchor="middle" font-weight="600" font-size="11" fill="var(--on-surface-variant)">Biceps: Contracts &amp; Bulges</text>
+              </g>
+
+              <!-- Triceps Relaxed (Lengthened) -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('triceps_flex')">
+                <ellipse cx="90" cy="158" rx="10" ry="54" fill="var(--muscle-relaxed)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="90" y="294" text-anchor="middle" font-weight="700" font-size="12" fill="var(--secondary)">الترايسبس: ترتخي وتستطيل</text>
+                <text x="90" y="310" text-anchor="middle" font-weight="600" font-size="10" fill="var(--on-surface-variant)">Triceps: Relaxes &amp; Lengthens</text>
+              </g>
+
+              <!-- Elbow Joint -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('elbow')">
+                <circle cx="115" cy="234" r="15" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3"/>
+                <circle cx="115" cy="234" r="6" fill="var(--surface-container-low)"/>
+              </g>
+            </g>
+
+            <!-- Right Panel: Arm Straightening (Extension) -->
+            <g>
+              <rect x="352" y="16" width="312" height="308" rx="22" fill="var(--surface-container-low)"/>
+              <text x="508" y="46" text-anchor="middle" font-weight="800" font-size="16" fill="var(--secondary)">بسط الذراع / Arm Straightening</text>
+
+              <!-- Humerus Bone -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('humerus')">
+                <line x1="485" y1="84" x2="485" y2="188" stroke="var(--on-surface)" stroke-width="19" stroke-linecap="round"/>
+                <line x1="485" y1="84" x2="485" y2="188" stroke="var(--bone-ivory)" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="485" cy="82" r="12" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+              </g>
+
+              <!-- Forearm Straight -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('forearm')">
+                <line x1="485" y1="194" x2="508" y2="286" stroke="var(--on-surface)" stroke-width="15" stroke-linecap="round"/>
+                <line x1="485" y1="194" x2="508" y2="286" stroke="var(--bone-ivory)" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="512" cy="298" r="13" fill="var(--skin-shell)" stroke="var(--on-surface)" stroke-width="3"/>
+              </g>
+
+              <!-- Biceps Relaxed (Lengthened) -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('biceps_ext')">
+                <ellipse cx="510" cy="140" rx="10" ry="50" fill="var(--muscle-relaxed)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <text x="588" y="128" text-anchor="middle" font-weight="700" font-size="12" fill="var(--secondary)">البايسبس: ترتخي وتلين</text>
+                <text x="588" y="144" text-anchor="middle" font-weight="600" font-size="10" fill="var(--on-surface-variant)">Biceps: Relaxes &amp; Softens</text>
+              </g>
+
+              <!-- Triceps Contracted (Bulging!) -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('triceps_ext')">
+                <ellipse cx="456" cy="142" rx="21" ry="38" fill="var(--muscle-active)" stroke="var(--on-surface)" stroke-width="3"/>
+                <path d="M452 122 C446 136, 446 150, 452 162" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <text x="415" y="232" text-anchor="middle" font-weight="800" font-size="12" fill="var(--primary)">الترايسبس: تنقبض وتتصلب</text>
+                <text x="415" y="248" text-anchor="middle" font-weight="600" font-size="10" fill="var(--on-surface-variant)">Triceps: Contracts &amp; Hardens</text>
+              </g>
+
+              <!-- Elbow Joint -->
+              <g class="svg-hotspot" onclick="selectDiagramPart('elbow')">
+                <circle cx="485" cy="190" r="14" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3"/>
+                <circle cx="485" cy="190" r="5" fill="var(--surface-container-low)"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="hotspot-buttons" role="group" aria-label="أجزاء المخطط / Diagram Parts">
+            <button type="button" class="chip-btn" data-dpart="biceps_flex" aria-pressed="true" onclick="selectDiagramPart('biceps_flex')">
+              <span class="ar-main">البايسبس عند الثني</span>
+              <bdi dir="ltr" class="en-inline">Biceps (Flexion)</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="triceps_flex" aria-pressed="false" onclick="selectDiagramPart('triceps_flex')">
+              <span class="ar-main">الترايسبس عند الثني</span>
+              <bdi dir="ltr" class="en-inline">Triceps (Flexion)</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="triceps_ext" aria-pressed="false" onclick="selectDiagramPart('triceps_ext')">
+              <span class="ar-main">الترايسبس عند البسط</span>
+              <bdi dir="ltr" class="en-inline">Triceps (Extension)</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="biceps_ext" aria-pressed="false" onclick="selectDiagramPart('biceps_ext')">
+              <span class="ar-main">البايسبس عند البسط</span>
+              <bdi dir="ltr" class="en-inline">Biceps (Extension)</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="elbow" aria-pressed="false" onclick="selectDiagramPart('elbow')">
+              <span class="ar-main">مفصل المرفق</span>
+              <bdi dir="ltr" class="en-inline">Elbow Joint</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="humerus" aria-pressed="false" onclick="selectDiagramPart('humerus')">
+              <span class="ar-main">عظمة العضد</span>
+              <bdi dir="ltr" class="en-inline">Upper Arm Bone</bdi>
+            </button>
+            <button type="button" class="chip-btn" data-dpart="forearm" aria-pressed="false" onclick="selectDiagramPart('forearm')">
+              <span class="ar-main">عظام الساعد</span>
+              <bdi dir="ltr" class="en-inline">Forearm Bones</bdi>
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagram Detail Inspector Card -->
+        <div class="diagram-card" style="box-shadow: var(--shadow-pink);">
+          <span class="kicker" id="diagram-part-tag">
+            <span class="ar-main">شرح الجزء المحدد</span>
+            <bdi dir="ltr" class="en-inline">Selected Part Inspector</bdi>
+          </span>
+          <h3 id="diagram-part-title" style="margin: 0; font-size: var(--subhead-size);">
+            <span class="ar-main">العضلة الداخلية (البايسبس) عند الثني</span>
+            <span class="en-sub">Inner Muscle (Biceps) During Flexion</span>
+          </h3>
+          <div class="detail-box" id="diagram-part-body">
+            <p style="margin: 0;">
+              <span class="ar-main">عندما نثني الذراع، <strong>تنقبض</strong> العضلة الداخلية (البايسبس) أي تقصر وتصبح صلبة وبارزة، فتسحب عظام الساعد نحو الأعلى حول مفصل المرفق.</span>
+              <span class="en-sub">When we bend the arm, the inner muscle (biceps) <strong>contracts</strong>—becoming shorter, harder, and visibly bulging—pulling the forearm bones upward around the elbow joint.</span>
+            </p>
+          </div>
+          <div class="detail-box" style="background: var(--sky-bg);">
+            <strong style="color: var(--on-surface);">
+              <span class="ar-main">ما الذي يحدث للعضلة المقابلة؟</span>
+              <bdi dir="ltr" class="en-inline">What Happens to the Opposing Muscle?</bdi>
+            </strong>
+            <div id="diagram-part-pair" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span class="ar-main">في اللحظة نفسها، <strong>ترتخي</strong> العضلة الخارجية (الترايسبس) وتصبح لينة وتستطيل لتسمح للذراع بالانثناء دون مقاومة.</span>
+              <span class="en-sub">At the exact same moment, the outer muscle (triceps) <strong>relaxes</strong>, softens, and lengthens so the arm can bend freely.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 3D Running & Jumping Stage -->
+    <section id="motion-stage" class="section-block" aria-labelledby="motion-title">
+      <div>
+        <span class="kicker">
+          <i data-lucide="footprints" aria-hidden="true"></i>
+          <span class="ar-main">المختبر التفاعلي الثاني — حركة الجسم الكاملة</span>
+          <bdi dir="ltr" class="en-inline">Interactive 3D Lab 2 — Running &amp; Jumping</bdi>
+        </span>
+        <h2 id="motion-title" class="section-title">
+          <span class="ar-main">مسرح الحركة السينمائي: <em>الركض والقفز</em></span>
+          <span class="en-sub">3D Cinematic Motion Stage: Running &amp; Jumping</span>
+        </h2>
+        <p class="section-lede">
+          <span class="ar-main">شاهد كيف تتكامل العظام والمفاصل (الكتف، المرفق، الورك، الركبة، الكاحل) مع انقباض وارتخاء العضلات أثناء الركض والقفز! فعّل وضع الأشعة السينية لترى العظام والعضلات أثناء الحركة.</span>
+          <span class="en-sub">Watch how bones, joints (shoulder, elbow, hip, knee, ankle), and contracting/relaxing muscles coordinate during running and jumping! Toggle X-Ray view to watch the skeleton and muscles inside.</span>
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="stage-panel">
+          <div class="stage-hud">
+            <div class="segmented" role="group" aria-label="نمط الحركة / Motion Mode">
+              <button type="button" class="seg-btn" data-mmode="run" aria-pressed="true" onclick="setMotionMode('run')">
+                <span class="ar-main">الركض</span>
+                <bdi dir="ltr" class="en-inline">Run</bdi>
+              </button>
+              <button type="button" class="seg-btn" data-mmode="jump" aria-pressed="false" onclick="setMotionMode('jump')">
+                <span class="ar-main">القفز</span>
+                <bdi dir="ltr" class="en-inline">Jump</bdi>
+              </button>
+              <button type="button" class="seg-btn" data-mmode="idle" aria-pressed="false" onclick="setMotionMode('idle')">
+                <span class="ar-main">الوقوف المتوازن</span>
+                <bdi dir="ltr" class="en-inline">Stand</bdi>
+              </button>
+            </div>
+
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="chip-btn" id="btn-motion-xray" aria-pressed="false" onclick="toggleMotionXray()">
+                <span class="ar-main">رؤية العظام والعضلات (X-Ray)</span>
+                <bdi dir="ltr" class="en-inline">X-Ray Bones &amp; Muscles</bdi>
+              </button>
+              <button type="button" class="chip-btn" id="btn-motion-pause" aria-pressed="false" onclick="toggleMotionPause()">
+                <span class="ar-main">إيقاف مؤقت</span>
+                <bdi dir="ltr" class="en-inline">Pause</bdi>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="motion-canvas-wrap" aria-label="نموذج ثلاثي الأبعاد للركض والقفز / 3D Running &amp; Jumping Character">
+            <canvas id="motion-canvas"></canvas>
+          </div>
+
+          <div class="stage-hud">
+            <span class="hud-badge">
+              <i data-lucide="gauge" aria-hidden="true"></i>
+              <span class="ar-main">الطور الحالي:</span>
+              <bdi dir="ltr" class="en-inline">Phase:</bdi>
+              <strong id="motion-phase-label" style="color: var(--primary);">الاندفاع والتبديل / Alternating Stride</strong>
+            </span>
+            <span class="hud-badge">
+              <span class="ar-main">اسحب لتدوير الكاميرا حول الشخصية</span>
+              <bdi dir="ltr" class="en-inline">Drag to Orbit Character</bdi>
+            </span>
+          </div>
+        </div>
+
+        <div class="control-panel">
+          <div class="field-group">
+            <label for="motion-speed-slider" class="field-label">
+              <span>
+                <span class="ar-main">سرعة العرض السينمائي (للتأمل البطيء)</span>
+                <bdi dir="ltr" class="en-inline">Cinematic Playback Speed</bdi>
+              </span>
+              <span id="motion-speed-readout" style="color: var(--primary);">1.0x</span>
+            </label>
+            <input type="range" id="motion-speed-slider" min="0.2" max="1.6" step="0.1" value="1.0" oninput="setMotionSpeed(this.value)">
+          </div>
+
+          <div class="detail-box" id="motion-guide-box" style="background: var(--pink-bg);">
+            <strong style="color: var(--primary);">
+              <span class="ar-main">كيف يتحرك الجسم أثناء الركض؟</span>
+              <span class="en-sub">How Does the Body Move While Running?</span>
+            </strong>
+            <span class="ar-main">تتناوب عضلات الساقين في الانقباض والارتخاء لدفع الأرض عند مفاصل الورك والركبة والكاحل، بينما تنثني الذراعان عند المرفقين وتتأرجحان عكس الساقين لحفظ التوازن!</span>
+            <span class="en-sub">Leg muscles alternate contracting and relaxing to push off at the hip, knee, and ankle joints, while bent arms swing opposite the legs for balance!</span>
+          </div>
+
+          <div class="muscle-meter" data-state="contracted">
+            <div class="meter-header">
+              <strong>
+                <span class="ar-main">عمل المفاصل الرئيسية أثناء الحركة</span>
+                <span class="en-sub">Key Joints in Action</span>
+              </strong>
+              <span class="status-chip relaxed" style="background: var(--secondary);">
+                <span class="ar-main">تنسق كامل</span>
+                <bdi dir="ltr" class="en-inline">Coordinated</bdi>
+              </span>
+            </div>
+            <ul style="margin: var(--space-xs) 0 0 0; padding-inline-start: var(--space-lg); font-size: var(--label-size); color: var(--on-surface-variant);">
+              <li>
+                <span class="ar-main"><strong>الكتف والمرفق:</strong> يسمحان بتأرجح الذراعين وثنيهما للتوازن.</span>
+                <span class="en-sub"><strong>Shoulder &amp; Elbow:</strong> Allow arms to bend and swing for balance.</span>
+              </li>
+              <li>
+                <span class="ar-main"><strong>الورك والركبة والكاحل:</strong> تنثني لامتصاص الصدمة وتنبسط بقوة عضلات الساقين للدفع.</span>
+                <span class="en-sub"><strong>Hip, Knee &amp; Ankle:</strong> Flex to absorb landing and extend via leg muscles to push off.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="detail-box" style="background: var(--sky-bg);">
+            <strong>
+              <span class="ar-main">ملاحظة بصرية:</span>
+              <bdi dir="ltr" class="en-inline">Visual Tip:</bdi>
+            </strong>
+            <span class="ar-main" style="font-size: var(--label-size);">اضغط زر «رؤية العظام والعضلات (X-Ray)» وخفّض السرعة إلى <bdi dir="ltr">0.3x</bdi> لتشاهد توهج العضلات باللون الوردي كلما انقبضت أثناء القفز والركض!</span>
+            <span class="en-sub" style="font-size: var(--label-size);">Enable X-Ray view and slow speed to 0.3x to watch muscles glow pink as they contract during jumping and running!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Comprehensive 10-Type Interactive Exercises -->
+    <section id="exercises" class="section-block" aria-labelledby="exercises-title">
+      <div>
+        <span class="kicker">
+          <i data-lucide="clipboard-check" aria-hidden="true"></i>
+          <span class="ar-main">بنك التمارين والتقييم التفاعلي الشامل</span>
+          <bdi dir="ltr" class="en-inline">Comprehensive Interactive Workbook</bdi>
+        </span>
+        <h2 id="exercises-title" class="section-title">
+          <span class="ar-main">الأنواع <em>العشرة</em> للأسئلة مع الإجابات النموذجية الكاملة</span>
+          <span class="en-sub">All 10 Question Types with Instant Feedback &amp; Full Model Answers</span>
+        </h2>
+        <p class="section-lede">
+          <span class="ar-main">تدرّب على جميع أنماط الأسئلة: اختر الإجابة الصحيحة، صح أم خطأ مع التصحيح، علل، ماذا يحدث عند، المصطلح العلمي، أكمل الجمل، قارن بين، استخرج الكلمة الشاذة، حدد العدد، والأسئلة المقالية. يتم حفظ تقدمك تلقائياً!</span>
+          <span class="en-sub">Practice every question format—Multiple Choice, True/False with Correction, Give Reasons, What Happens When, Scientific Term, Complete, Compare, Odd Word Out, Identify the Number, and Essay Questions—with progress saved automatically!</span>
+        </p>
+      </div>
+
+      <!-- Score & Controls Banner -->
+      <div class="score-banner">
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 700;">
+              <span class="ar-main">الإجابات المكتملة</span>
+              <bdi dir="ltr" class="en-inline">Completed</bdi>
+            </span>
+            <span class="kpi-num" id="kpi-completed">0 / 41</span>
+          </div>
+          <div class="kpi-box">
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 700;">
+              <span class="ar-main">نقاط التقييم الذاتي والآلي</span>
+              <bdi dir="ltr" class="en-inline">Score</bdi>
+            </span>
+            <span class="kpi-num" id="kpi-score" style="color: var(--secondary);">0</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" id="btn-toggle-all-models" onclick="toggleAllModelAnswers()">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span class="ar-main">عرض جميع الإجابات النموذجية</span>
+            <bdi dir="ltr" class="en-inline">Show All Model Answers</bdi>
+          </button>
+          <button type="button" class="btn btn-soft" id="btn-reset-progress" onclick="resetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span class="ar-main">إعادة ضبط التقدم</span>
+            <bdi dir="ltr" class="en-inline">Reset Progress</bdi>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exercise Containers rendered dynamically by JS -->
+      <div id="exercises-container" class="section-block"></div>
+    </section>
+
+    <!-- Footer Source Attribution -->
+    <footer class="footer-note">
+      <strong>
+        <span class="ar-main">التزام معرفي حصري بالمصادر:</span>
+        <bdi dir="ltr" class="en-inline">Source Grounding Note:</bdi>
+      </strong>
+      <span class="ar-main">تم بناء جميع المفاهيم والرسوم التوضيحية والأنشطة التفاعلية والأسئلة وإجاباتها النموذجية استناداً حصرياً إلى موضوعات ومحتويات المصادر الدراسية المرفقة حول حركة الجسم والعظام والعضلات والمفاصل (انقباض البايسبس وارتخاء الترايسبس عند الثني والعكس عند البسط، وحركة الركض والقفز) دون إضافة أي معلومات خارجية.</span>
+      <span class="en-sub">All concepts, glossary entries, anatomical diagrams, 3D simulations, and exercises with model answers are grounded strictly in the provided musculoskeletal movement sources (bones, joints, opposing arm muscle contraction/relaxation during flexion and extension, and coordinated running/jumping motion) with no external additions.</span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       1. DATA DEFINITIONS (Backtick template literals everywhere)
+       ============================================================ */
+
+    const GLOSSARY_DATA = [
+      {
+        id: `bones`,
+        cat: `structure`,
+        arTitle: `العظام`,
+        enTitle: `Bones`,
+        arTag: `تركيب داعم`,
+        enTag: `Support Structure`,
+        arDef: `أجزاء صلبة تشكل الإطار الداعم الداخلي للجسم، وتعطيه شكله، وتعمل كأذرع صلبة تسحبها العضلات لإحداث الحركة.`,
+        enDef: `Rigid internal structures forming the body's support frame, giving the body its shape and acting as levers pulled by muscles to move.`,
+        artType: `bone`
+      },
+      {
+        id: `muscles`,
+        cat: `structure`,
+        arTitle: `العضلات`,
+        enTitle: `Muscles`,
+        arTag: `محرك الحركة`,
+        enTag: `Movement Engine`,
+        arDef: `أنسجة قوية ومرنة متصلة بالعظام؛ تستطيع الانقباض والارتخاء لتسحب العظام وتنتج الحركة.`,
+        enDef: `Strong, flexible tissues attached to bones that contract and relax to pull bones and create movement.`,
+        artType: `muscle`
+      },
+      {
+        id: `joints`,
+        cat: `structure`,
+        arTitle: `المفاصل`,
+        enTitle: `Joints`,
+        arTag: `نقطة التقاء`,
+        enTag: `Meeting Point`,
+        arDef: `مواضع التقاء عظمتين أو أكثر؛ تسمح للعظام بالثني والبسط والحركة بسلاسة مثل مفصل المرفق والركبة والكتف والورك والكاحل.`,
+        enDef: `Meeting points where two or more bones connect, allowing bending, straightening, and smooth movement (e.g., elbow, knee, shoulder, hip, ankle).`,
+        artType: `joint`
+      },
+      {
+        id: `biceps`,
+        cat: `mechanics`,
+        arTitle: `العضلة الداخلية (البايسبس)`,
+        enTitle: `Inner Muscle (Biceps)`,
+        arTag: `عضلة أمامية`,
+        enTag: `Front Upper Arm`,
+        arDef: `العضلة الواقعة في الجهة الداخلية/الأمامية للعضد؛ تنقبض وتتصلب وتبرز عند ثني الذراع، وترتخي وتلين وتستطيل عند بسطها.`,
+        enDef: `The muscle on the inner/front side of the upper arm; it contracts, hardens, and bulges when bending the arm, and relaxes, softens, and lengthens when straightening.`,
+        artType: `biceps`
+      },
+      {
+        id: `triceps`,
+        cat: `mechanics`,
+        arTitle: `العضلة الخارجية (الترايسبس)`,
+        enTitle: `Outer Muscle (Triceps)`,
+        arTag: `عضلة خلفية`,
+        enTag: `Back Upper Arm`,
+        arDef: `العضلة الواقعة في الجهة الخارجية/الخلفية للعضد؛ ترتخي وتلين وتستطيل عند ثني الذراع، وتنقبض وتتصلب وتبرز عند بسطها.`,
+        enDef: `The muscle on the outer/back side of the upper arm; it relaxes, softens, and lengthens when bending the arm, and contracts, hardens, and bulges when straightening.`,
+        artType: `triceps`
+      },
+      {
+        id: `contraction`,
+        cat: `mechanics`,
+        arTitle: `انقباض العضلة`,
+        enTitle: `Muscle Contraction`,
+        arTag: `حالة الشد`,
+        enTag: `Pulling State`,
+        arDef: `حالة تقصر فيها العضلة وتتصلب وتبرز وتنتفخ لتوليد قوة سحب تحرك العظمة المتصلة بها.`,
+        enDef: `The state in which a muscle shortens, hardens, and bulges to create a pulling force that moves the attached bone.`,
+        artType: `contract`
+      },
+      {
+        id: `relaxation`,
+        cat: `mechanics`,
+        arTitle: `ارتخاء العضلة`,
+        enTitle: `Muscle Relaxation`,
+        arTag: `حالة اللين`,
+        enTag: `Resting State`,
+        arDef: `حالة تلين فيها العضلة وتستطيل وتعود رفيعة دون شد، لتسمح للعضلة المقابلة لها بسحب العظمة.`,
+        enDef: `The state in which a muscle softens and lengthens without tension, allowing the opposing muscle to pull the bone.`,
+        artType: `relax`
+      },
+      {
+        id: `flexion`,
+        cat: `actions`,
+        arTitle: `ثني الذراع`,
+        enTitle: `Arm Flexion (Bending)`,
+        arTag: `حركة الثني`,
+        enTag: `Bending Action`,
+        arDef: `حركة تقريب الساعد نحو العضد عند مفصل المرفق؛ تنقبض فيها البايسبس وتتصلب وتبرز، وترتخي الترايسبس وتلين وتستطيل.`,
+        enDef: `Moving the forearm closer to the upper arm at the elbow joint; the biceps contracts, hardens, and bulges while the triceps relaxes, softens, and lengthens.`,
+        artType: `flex`
+      },
+      {
+        id: `extension`,
+        cat: `actions`,
+        arTitle: `بسط الذراع`,
+        enTitle: `Arm Extension (Straightening)`,
+        arTag: `حركة البسط`,
+        enTag: `Straightening Action`,
+        arDef: `حركة فرد الذراع واستقامتها عند مفصل المرفق؛ تنقبض فيها الترايسبس وتتصلب وتبرز، وترتخي البايسبس وتلين وتستطيل.`,
+        enDef: `Straightening the arm at the elbow joint; the triceps contracts, hardens, and bulges while the biceps relaxes, softens, and lengthens.`,
+        artType: `extend`
+      },
+      {
+        id: `elbow_joint`,
+        cat: `structure`,
+        arTitle: `مفصل المرفق`,
+        enTitle: `Elbow Joint`,
+        arTag: `محور الذراع`,
+        enTag: `Arm Pivot`,
+        arDef: `المفصل الذي يصل عظمة العضد بعظام الساعد، ويعمل كمحور لحركتي الثني والبسط.`,
+        enDef: `The joint connecting the upper arm bone to the forearm bones, acting as the pivot for bending and straightening.`,
+        artType: `joint`
+      },
+      {
+        id: `running`,
+        cat: `actions`,
+        arTitle: `حركة الركض`,
+        enTitle: `Running`,
+        arTag: `حركة مركبة`,
+        enTag: `Coordinated Motion`,
+        arDef: `حركة متتابعة تتناوب فيها عضلات الساقين في الانقباض والارتخاء لدفع الجسم عبر مفاصل الورك والركبة والكاحل، مع تأرجح الذراعين للتوازن.`,
+        enDef: `A rhythmic motion where leg muscles alternate contracting and relaxing to propel the body across hip, knee, and ankle joints, while bent arms swing for balance.`,
+        artType: `run`
+      },
+      {
+        id: `jumping`,
+        cat: `actions`,
+        arTitle: `حركة القفز`,
+        enTitle: `Jumping`,
+        arTag: `دفع وارتقاء`,
+        enTag: `Push-Off & Landing`,
+        arDef: `حركة تبدأ بثني الركبتين والوركين ثم انقباض قوي لعضلات الساقين وبسط المفاصل لدفع الجسم للأعلى، ثم انثناء مرن عند الهبوط.`,
+        enDef: `A motion starting with flexed knees and hips, followed by strong leg muscle contraction extending joints upward, and soft knee bending on landing.`,
+        artType: `jump`
+      }
+    ];
+
+    const DIAGRAM_PARTS = {
+      biceps_flex: {
+        arTag: `العضلة الداخلية — حالة الانقباض`,
+        enTag: `Inner Muscle — Contracted`,
+        arTitle: `العضلة الداخلية (البايسبس) عند الثني`,
+        enTitle: `Inner Muscle (Biceps) During Bending`,
+        arBody: `عند ثني الذراع، <strong>تنقبض</strong> العضلة الداخلية (البايسبس)؛ أي تقصر وتتصلب وتبرز بوضوح لتسحب عظام الساعد للأعلى نحو الكتف.`,
+        enBody: `When bending the arm, the inner muscle (biceps) <strong>contracts</strong>—it shortens, hardens, and bulges visibly to pull the forearm bones upward toward the shoulder.`,
+        arPair: `في الوقت نفسه، <strong>ترتخي</strong> العضلة الخارجية (الترايسبس) وتلين وتستطيل.`,
+        enPair: `At the same time, the outer muscle (triceps) <strong>relaxes</strong>, softens, and lengthens.`
+      },
+      triceps_flex: {
+        arTag: `العضلة الخارجية — حالة الارتخاء`,
+        enTag: `Outer Muscle — Relaxed`,
+        arTitle: `العضلة الخارجية (الترايسبس) عند الثني`,
+        enTitle: `Outer Muscle (Triceps) During Bending`,
+        arBody: `أثناء ثني الذراع، تكون العضلة الخارجية (الترايسبس) في حالة <strong>ارتخاء</strong>؛ فهي تلين وتستطيل وتنخفض سماكتها حتى لا تعيق حركة الثني.`,
+        enBody: `While bending the arm, the outer muscle (triceps) is in <strong>relaxation</strong>—it softens, lengthens, and thins so it does not resist the bend.`,
+        arPair: `تعمل دائماً عكس العضلة الداخلية (البايسبس) المنقبضة أثناء الثني.`,
+        enPair: `It always acts opposite to the contracting biceps during arm bending.`
+      },
+      triceps_ext: {
+        arTag: `العضلة الخارجية — حالة الانقباض`,
+        enTag: `Outer Muscle — Contracted`,
+        arTitle: `العضلة الخارجية (الترايسبس) عند البسط`,
+        enTitle: `Outer Muscle (Triceps) During Straightening`,
+        arBody: `عند بسط الذراع وفردها، <strong>تنقبض</strong> العضلة الخارجية (الترايسبس) فتتصلب وتقصر وتبرز لتسحب الساعد وتجعل الذراع مستقيمة.`,
+        enBody: `When straightening the arm, the outer muscle (triceps) <strong>contracts</strong>, hardening, shortening, and bulging to pull the forearm straight.`,
+        arPair: `في اللحظة نفسها، <strong>ترتخي</strong> العضلة الداخلية (البايسبس) وتلين وتستطيل.`,
+        enPair: `Simultaneously, the inner muscle (biceps) <strong>relaxes</strong>, softens, and lengthens.`
+      },
+      biceps_ext: {
+        arTag: `العضلة الداخلية — حالة الارتخاء`,
+        enTag: `Inner Muscle — Relaxed`,
+        arTitle: `العضلة الداخلية (البايسبس) عند البسط`,
+        enTitle: `Inner Muscle (Biceps) During Straightening`,
+        arBody: `عندما تنبسط الذراع، تدخل العضلة الداخلية (البايسبس) في حالة <strong>ارتخاء</strong>؛ فتصبح لينة ومستطيلة بينما تسحب الترايسبس الساعد للاستقامة.`,
+        enBody: `When the arm straightens, the inner muscle (biceps) enters <strong>relaxation</strong>—becoming soft and lengthened while the triceps pulls the forearm straight.`,
+        arPair: `بذلك تتبدل الأدوار بين البايسبس والترايسبس في كل ثني وبسط.`,
+        enPair: `Thus the biceps and triceps trade roles between every bend and straighten.`
+      },
+      elbow: {
+        arTag: `المفصل المحوري`,
+        enTag: `Pivot Joint`,
+        arTitle: `مفصل المرفق (الكوع)`,
+        enTitle: `Elbow Joint`,
+        arBody: `هو موضع التقاء عظمة العضد بعظام الساعد؛ يعمل كمحور حركة متين يسمح بثني الذراع وبسطها دون أن تنثني العظام نفسها.`,
+        enBody: `The meeting point of the upper arm bone and forearm bones; it works as a hinge-like pivot allowing bending and straightening without bending the rigid bones.`,
+        arPair: `العظام صلبة لا تنثني، لذا تقع الحركة عند المفصل بتحكم العضلات المتقابلة.`,
+        enPair: `Bones are rigid and do not bend; movement happens at the joint under paired muscle control.`
+      },
+      humerus: {
+        arTag: `العظمة العلوية للذراع`,
+        enTag: `Upper Arm Bone`,
+        arTitle: `عظمة العضد (العظم العلوي للذراع)`,
+        enTitle: `Upper Arm Bone (Humerus)`,
+        arBody: `عظمة صلبة قوية تمتد من مفصل الكتف إلى مفصل المرفق، وترتكز حولها العضلتان المتقابلتان (البايسبس من الأمام والترايسبس من الخلف).`,
+        enBody: `A strong rigid bone extending from the shoulder joint to the elbow joint, with the two opposing muscles (biceps in front, triceps in back) anchored along it.`,
+        arPair: `توفّر الدعامة الصلبة التي تستند إليها العضلات أثناء سحب الساعد.`,
+        enPair: `Provides the rigid support frame muscles anchor to while pulling the forearm.`
+      },
+      forearm: {
+        arTag: `العظام المتحركة للساعد`,
+        enTag: `Forearm Bones`,
+        arTitle: `عظام الساعد`,
+        enTitle: `Forearm Bones`,
+        arBody: `العظام الممتدة من مفصل المرفق إلى الرسغ؛ تسحبها عضلة البايسبس للأعلى عند الثني، وتسحبها عضلة الترايسبس للأسفل والاستقامة عند البسط.`,
+        enBody: `The bones extending from the elbow joint to the wrist; pulled upward by the biceps during bending and pulled straight by the triceps during extension.`,
+        arPair: `تتحرك بفضل سحب العضلات المتصلة بها عبر مفصل المرفق.`,
+        enPair: `Move through the pulling force of attached muscles across the elbow joint.`
+      }
+    };
+
+    const EXERCISES_DATA = {
+      mcq: [
+        {
+          id: `mcq_1`,
+          arQ: `عند ثني الذراع للأعلى، ماذا يحدث للعضلة الداخلية (البايسبس)؟`,
+          enQ: `When bending the arm upward, what happens to the inner muscle (biceps)?`,
+          options: [
+            { ar: `تنقبض وتتصلب وتبرز`, en: `Contracts, hardens, and bulges`, correct: true },
+            { ar: `ترتخي وتلين وتستطيل`, en: `Relaxes, softens, and lengthens`, correct: false },
+            { ar: `تتوقف عن العمل تماماً`, en: `Stops working completely`, correct: false },
+            { ar: `تدفع عظمة الساعد بعيداً`, en: `Pushes the forearm bone away`, correct: false }
+          ],
+          arExp: `الإجابة الصحيحة: تنقبض وتتصلب وتبرز، لأن البايسبس تسحب الساعد للأعلى عند ثني الذراع بينما ترتخي الترايسبس.`,
+          enExp: `Correct: It contracts, hardens, and bulges, pulling the forearm upward while the triceps relaxes.`
+        },
+        {
+          id: `mcq_2`,
+          arQ: `عند بسط الذراع واستقامتها، أي عضلة تكون منقبضة وصلبة وبارزة؟`,
+          enQ: `When straightening the arm, which muscle is contracted, hard, and bulging?`,
+          options: [
+            { ar: `العضلة الداخلية (البايسبس)`, en: `Inner muscle (Biceps)`, correct: false },
+            { ar: `العضلة الخارجية (الترايسبس)`, en: `Outer muscle (Triceps)`, correct: true },
+            { ar: `كلتا العضلتين معاً في الوقت نفسه`, en: `Both muscles at the same time`, correct: false },
+            { ar: `لا تنقبض أي عضلة`, en: `Neither muscle contracts`, correct: false }
+          ],
+          arExp: `الإجابة الصحيحة: العضلة الخارجية (الترايسبس) تنقبض وتتصلب وتبرز عند البسط بينما ترتخي البايسبس وتلين وتستطيل.`,
+          enExp: `Correct: The outer muscle (triceps) contracts, hardens, and bulges to straighten the arm while the biceps relaxes.`
+        },
+        {
+          id: `mcq_3`,
+          arQ: `نقطة التقاء عظمتين أو أكثر التي تسمح بحدوث الحركة مثل الثني والبسط تُسمى:`,
+          enQ: `The meeting point where two or more bones meet to allow bending and straightening is called:`,
+          options: [
+            { ar: `العضلة`, en: `Muscle`, correct: false },
+            { ar: `المفصل`, en: `Joint`, correct: true },
+            { ar: `البايسبس`, en: `Biceps`, correct: false },
+            { ar: `عظمة العضد`, en: `Upper arm bone`, correct: false }
+          ],
+          arExp: `الإجابة الصحيحة: المفصل، مثل مفصل المرفق والركبة والكتف والورك والكاحل.`,
+          enExp: `Correct: A joint, such as the elbow, knee, shoulder, hip, or ankle joint.`
+        },
+        {
+          id: `mcq_4`,
+          arQ: `كيف تؤثر العضلات في العظام لتحريكها؟`,
+          enQ: `How do muscles act on bones to move them?`,
+          options: [
+            { ar: `بالدفع فقط`, en: `By pushing only`, correct: false },
+            { ar: `بالسحب فقط عند الانقباض`, en: `By pulling only when contracting`, correct: true },
+            { ar: `بثني العظمة الصلبة نفسها`, en: `By bending the rigid bone itself`, correct: false },
+            { ar: `بالابتعاد عن المفاصل`, en: `By moving away from joints`, correct: false }
+          ],
+          arExp: `الإجابة الصحيحة: العضلات تسحب العظام ولا تدفعها أبداً، لذا تحتاج إلى العمل في أزواج متقابلة.`,
+          enExp: `Correct: Muscles can only pull bones—never push—so they must work in opposing pairs.`
+        },
+        {
+          id: `mcq_5`,
+          arQ: `أثناء القفز والركض، أي المكونات الآتية تتكامل معاً لإنتاج الحركة والتوازن؟`,
+          enQ: `During jumping and running, which components work together to produce motion and balance?`,
+          options: [
+            { ar: `العظام وحدها دون عضلات`, en: `Bones alone without muscles`, correct: false },
+            { ar: `العضلات وحدها دون عظام`, en: `Muscles alone without bones`, correct: false },
+            { ar: `العظام والعضلات المتقابلة والمفاصل معاً`, en: `Bones, opposing muscles, and joints together`, correct: true },
+            { ar: `عضلة البايسبس وحدها`, en: `The biceps muscle alone`, correct: false }
+          ],
+          arExp: `الإجابة الصحيحة: تتعاون العظام (الدعامة) والمفاصل (نقاط الحركة) والعضلات (قوة السحب بالتناوب) معاً في الركض والقفز.`,
+          enExp: `Correct: Bones (support), joints (pivots), and alternating muscles (pulling force) cooperate in running and jumping.`
+        }
+      ],
+
+      tf: [
+        {
+          id: `tf_1`,
+          arQ: `عند ثني الذراع ترتخي العضلة الداخلية (البايسبس) وتستطيل.`,
+          enQ: `When bending the arm, the inner muscle (biceps) relaxes and lengthens.`,
+          isTrue: false,
+          arCorrection: `خطأ — التصحيح: عند ثني الذراع تنقبض العضلة الداخلية (البايسبس) وتتصلب وتبرز، بينما ترتخي العضلة الخارجية (الترايسبس) وتلين وتستطيل.`,
+          enCorrection: `False — Correction: When bending the arm, the inner muscle (biceps) contracts, hardens, and bulges, while the outer muscle (triceps) relaxes, softens, and lengthens.`
+        },
+        {
+          id: `tf_2`,
+          arQ: `تعمل العضلات في أزواج متقابلة لأن العضلة تسحب العظام ولا تستطيع دفعها.`,
+          enQ: `Muscles work in opposing pairs because a muscle can pull bones but cannot push them.`,
+          isTrue: true,
+          arCorrection: `صواب — العبارة صحيحة تماماً؛ عندما تنقبض عضلة لتسحب العظمة في اتجاه، ترتخي المقابلة لها، ثم تنقبض المقابلة لإعادتها.`,
+          enCorrection: `True — When one muscle contracts to pull a bone one way, the opposing muscle relaxes, then contracts to pull it back.`
+        },
+        {
+          id: `tf_3`,
+          arQ: `عند بسط الذراع تنقبض الترايسبس وتتصلب وتبرز بينما ترتخي البايسبس وتلين.`,
+          enQ: `When straightening the arm, the triceps contracts, hardens, and bulges while the biceps relaxes and softens.`,
+          isTrue: true,
+          arCorrection: `صواب — العبارة صحيحة تماماً وتصف حالة بسط الذراع بدقة.`,
+          enCorrection: `True — This accurately describes arm extension (straightening).`
+        },
+        {
+          id: `tf_4`,
+          arQ: `تنثني العظام نفسها من المنتصف لتسمح لنا بالركض والقفز دون الحاجة إلى المفاصل.`,
+          enQ: `Bones themselves bend in the middle to let us run and jump without needing joints.`,
+          isTrue: false,
+          arCorrection: `خطأ — التصحيح: العظام صلبة لا تنثني؛ وتحدث الحركة عند المفاصل (نقاط التقاء العظام) بفضل سحب العضلات.`,
+          enCorrection: `False — Correction: Bones are rigid and do not bend; movement occurs at joints (where bones meet) through muscle pulling.`
+        },
+        {
+          id: `tf_5`,
+          arQ: `أثناء القفز تتعاون مفاصل الورك والركبة والكاحل مع عضلات الساقين للدفع والهبوط المرن.`,
+          enQ: `During jumping, the hip, knee, and ankle joints cooperate with leg muscles for push-off and soft landing.`,
+          isTrue: true,
+          arCorrection: `صواب — العبارة صحيحة؛ حيث تنثني هذه المفاصل وتنبسط بتحكم عضلات الساقين في كل مراحل القفز.`,
+          enCorrection: `True — These joints flex and extend under leg muscle control across takeoff and landing.`
+        }
+      ],
+
+      reasons: [
+        {
+          id: `reason_1`,
+          arQ: `علل / اذكر السبب: تبرز العضلة الداخلية (البايسبس) وتصبح صلبة عند لمسها أثناء ثني الذراع.`,
+          enQ: `Give Reason: The inner muscle (biceps) bulges and feels hard to the touch when bending the arm.`,
+          arModel: `لأن العضلة الداخلية (البايسبس) تنقبض أثناء ثني الذراع؛ فتقصر وتزداد سماكتها وتتصلب لتسحب عظام الساعد نحو الأعلى عند مفصل المرفق.`,
+          enModel: `Because the inner muscle (biceps) contracts during arm bending—shortening, thickening, and hardening to pull the forearm bones upward at the elbow joint.`
+        },
+        {
+          id: `reason_2`,
+          arQ: `علل / اذكر السبب: وجود عضلتين متقابلتين (البايسبس والترايسبس) لتحريك الذراع عند المرفق.`,
+          enQ: `Give Reason: There are two opposing muscles (biceps and triceps) to move the arm at the elbow.`,
+          arModel: `لأن العضلات تستطيع السحب فقط ولا تستطيع الدفع؛ لذا نحتاج إلى عضلة (البايسبس) لسحب الساعد عند الثني، وعضلة مقابلة (الترايسبس) لسحبه وإعادته مستقيماً عند البسط.`,
+          enModel: `Because muscles can only pull and never push; therefore we need one muscle (biceps) to pull the forearm when bending, and an opposing muscle (triceps) to pull it straight when extending.`
+        },
+        {
+          id: `reason_3`,
+          arQ: `علل / اذكر السبب: وجود المفاصل بين عظام جسمنا مثل مفصل المرفق ومفصل الركبة.`,
+          enQ: `Give Reason: Why do we have joints between our bones, such as the elbow and knee joints?`,
+          arModel: `لأن العظام صلبة وتعطي الجسم شكله ودعامته، وتعمل المفاصل كنقاط التقاء مرنة تسمح للعظام بالثني والبسط والحركة بسلاسة دون احتكاك قاسٍ.`,
+          enModel: `Because bones are rigid support frames, and joints act as flexible meeting points that let bones bend, straighten, and move smoothly.`
+        },
+        {
+          id: `reason_4`,
+          arQ: `علل / اذكر السبب: تتأرجح الذراعان وتنثنيان عند المرفقين أثناء الركض.`,
+          enQ: `Give Reason: Why do the arms bend at the elbows and swing during running?`,
+          arModel: `للمساعدة على حفظ توازن الجسم وتنسيق الحركة بالتعاكس مع حركة الساقين أثناء الجري السريع.`,
+          enModel: `To help maintain body balance and coordinate smoothly in opposition to the legs during running.`
+        }
+      ],
+
+      whathappens: [
+        {
+          id: `wh_1`,
+          arQ: `ماذا يحدث لكل من العضلة الداخلية (البايسبس) والخارجية (الترايسبس) عند ثني الذراع؟`,
+          enQ: `What happens to both the inner muscle (biceps) and outer muscle (triceps) when bending the arm?`,
+          arModel: `تنقبض العضلة الداخلية (البايسبس) وتتصلب وتبرز، بينما ترتخي العضلة الخارجية (الترايسبس) وتلين وتستطيل، فتتحرك عظام الساعد للأعلى حول مفصل المرفق.`,
+          enModel: `The inner muscle (biceps) contracts, hardens, and bulges, while the outer muscle (triceps) relaxes, softens, and lengthens, lifting the forearm around the elbow joint.`
+        },
+        {
+          id: `wh_2`,
+          arQ: `ماذا يحدث لكل من البايسبس والترايسبس عند بسط الذراع وفردها؟`,
+          enQ: `What happens to both the biceps and triceps when straightening the arm?`,
+          arModel: `تنقبض العضلة الخارجية (الترايسبس) وتتصلب وتبرز لتسحب الساعد وتفرد الذراع، بينما ترتخي العضلة الداخلية (البايسبس) وتلين وتستطيل.`,
+          enModel: `The outer muscle (triceps) contracts, hardens, and bulges to pull the arm straight, while the inner muscle (biceps) relaxes, softens, and lengthens.`
+        },
+        {
+          id: `wh_3`,
+          arQ: `ماذا يحدث إذا حاولت عضلتان متقابلتان الانقباض معاً بالقوة نفسها أو لم ترتخِ العضلة المقابلة؟`,
+          enQ: `What happens if two opposing muscles try to contract equally at the same time, or if the opposing muscle fails to relax?`,
+          arModel: `لن تحدث الحركة بسلاسة لأن العضلة المقابلة ستقاوم قوة السحب؛ لذا يجب أن ترتخي إحدى العضلتين دائماً عندما تنقبض الأخرى.`,
+          enModel: `Smooth movement cannot happen because the opposing muscle resists the pull; one muscle must always relax when the other contracts.`
+        },
+        {
+          id: `wh_4`,
+          arQ: `ماذا يحدث لعضلات ومفاصل الساقين في لحظة الاستعداد والانطلاق للقفز؟`,
+          enQ: `What happens to leg muscles and joints during crouch preparation and takeoff in a jump?`,
+          arModel: `في الاستعداد تنثني مفاصل الورك والركبة والكاحل، ثم تنقبض عضلات الساقين بقوة لتبسط المفاصل وتدفع الجسم إلى الأعلى في الهواء.`,
+          enModel: `In preparation, the hip, knee, and ankle joints bend; then leg muscles contract strongly to straighten the joints and propel the body upward.`
+        }
+      ],
+
+      term: [
+        {
+          id: `term_1`,
+          arQ: `عضلة تقع في الجهة الداخلية/الأمامية للذراع وتنقبض وتتصلب وتبرز عند ثني الذراع.`,
+          enQ: `The muscle on the inner/front upper arm that contracts, hardens, and bulges when bending the arm.`,
+          accepted: [`البايسبس`, `بايسبس`, `العضلة الداخلية`, `عضلة البايسبس`, `biceps`],
+          arModel: `العضلة الداخلية (البايسبس) / Inner Muscle (Biceps)`,
+          enModel: `Inner Muscle (Biceps)`
+        },
+        {
+          id: `term_2`,
+          arQ: `عضلة تقع في الجهة الخارجية/الخلفية للذراع وتنقبض وتبرز عند بسط الذراع.`,
+          enQ: `The muscle on the outer/back upper arm that contracts and bulges when straightening the arm.`,
+          accepted: [`الترايسبس`, `ترايسبس`, `العضلة الخارجية`, `عضلة الترايسبس`, `triceps`],
+          arModel: `العضلة الخارجية (الترايسبس) / Outer Muscle (Triceps)`,
+          enModel: `Outer Muscle (Triceps)`
+        },
+        {
+          id: `term_3`,
+          arQ: `موضع التقاء عظمتين أو أكثر يسمح بحدوث الحركة مثل الثني والبسط.`,
+          enQ: `The meeting point where two or more bones connect, allowing bending and straightening.`,
+          accepted: [`المفصل`, `مفصل`, `المفاصل`, `joint`, `joints`],
+          arModel: `المفصل / Joint`,
+          enModel: `Joint`
+        },
+        {
+          id: `term_4`,
+          arQ: `حالة تقصر فيها العضلة وتتصلب وتبرز لتوليد قوة سحب تحرك العظمة.`,
+          enQ: `The state in which a muscle shortens, hardens, and bulges to pull a bone.`,
+          accepted: [`الانقباض`, `انقباض`, `انقباض العضلة`, `contraction`, `muscle contraction`],
+          arModel: `انقباض العضلة / Muscle Contraction`,
+          enModel: `Muscle Contraction`
+        },
+        {
+          id: `term_5`,
+          arQ: `حالة تلين فيها العضلة وتستطيل عندما تنقبض العضلة المقابلة لها.`,
+          enQ: `The state in which a muscle softens and lengthens while its opposing partner contracts.`,
+          accepted: [`الارتخاء`, `ارتخاء`, `ارتخاء العضلة`, `relaxation`, `muscle relaxation`],
+          arModel: `ارتخاء العضلة / Muscle Relaxation`,
+          enModel: `Muscle Relaxation`
+        }
+      ],
+
+      complete: [
+        {
+          id: `comp_1`,
+          arBefore: `عند ثني الذراع،`,
+          arBlankLabel: `فعل العضلة`,
+          arAfter: `العضلة الداخلية (البايسبس) وتتصلب وتبرز، بينما ترتخي العضلة الخارجية (الترايسبس) وتلين وتستطيل.`,
+          enQ: `When bending the arm, the inner muscle (biceps) _____ , hardens, and bulges, while the outer muscle (triceps) relaxes, softens, and lengthens.`,
+          accepted: [`تنقبض`, `contracts`],
+          arModel: `تنقبض (Contracts).`,
+          enModel: `contracts.`
+        },
+        {
+          id: `comp_2`,
+          arBefore: `عند بسط الذراع، تنقبض العضلة الخارجية وهي`,
+          arBlankLabel: `اسم العضلة`,
+          arAfter: `بينما ترتخي العضلة الداخلية (البايسبس).`,
+          enQ: `When straightening the arm, the outer muscle called the _____ contracts while the biceps relaxes.`,
+          accepted: [`الترايسبس`, `ترايسبس`, `triceps`],
+          arModel: `الترايسبس (Triceps).`,
+          enModel: `Triceps.`
+        },
+        {
+          id: `comp_3`,
+          arBefore: `المكونات الثلاثة الأساسية التي تتعاون في حركة جسمنا هي العظام والعضلات و`,
+          arBlankLabel: `المكون الثالث`,
+          arAfter: `.`,
+          enQ: `The three core components that cooperate in body movement are bones, muscles, and _____ .`,
+          accepted: [`المفاصل`, `مفاصل`, `joints`, `joint`],
+          arModel: `المفاصل (Joints).`,
+          enModel: `Joints.`
+        },
+        {
+          id: `comp_4`,
+          arBefore: `العضلات تستطيع`,
+          arBlankLabel: `فعل القوة`,
+          arAfter: `العظام ولا تستطيع دفعها أبداً.`,
+          enQ: `Muscles can only _____ bones and can never push them.`,
+          accepted: [`سحب`, `تسحب`, `أن تسحب`, `pull`],
+          arModel: `سحب (Pull).`,
+          enModel: `Pull.`
+        },
+        {
+          id: `comp_5`,
+          arBefore: `أثناء القفز والركض، تتحرك الذراعان والساقان بفضل انقباض وارتخاء العضلات حول`,
+          arBlankLabel: `نقاط الحركة`,
+          arAfter: `.`,
+          enQ: `During jumping and running, arms and legs move as muscles contract and relax around _____ .`,
+          accepted: [`المفاصل`, `مفاصل`, `joints`],
+          arModel: `المفاصل (Joints).`,
+          enModel: `Joints.`
+        }
+      ],
+
+      compare: [
+        {
+          id: `cmp_1`,
+          arTitle: `المقارنة الأولى: انقباض العضلة مقابل ارتخاء العضلة`,
+          enTitle: `Comparison 1: Muscle Contraction vs. Muscle Relaxation`,
+          headers: [
+            { ar: `وجه المقارنة`, en: `Aspect` },
+            { ar: `انقباض العضلة (Contraction)`, en: `Contraction` },
+            { ar: `ارتخاء العضلة (Relaxation)`, en: `Relaxation` }
+          ],
+          rows: [
+            [
+              { ar: `الطول والشكل`, en: `Length & Shape` },
+              { ar: `تقصر وتبرز وتنتفخ`, en: `Shortens and bulges` },
+              { ar: `تستطيل وتقل سماكتها`, en: `Lengthens and thins` }
+            ],
+            [
+              { ar: `الملمس (الصلابة/اللين)`, en: `Texture` },
+              { ar: `تتصلب وتصبح مشدودة`, en: `Hardens and tightens` },
+              { ar: `تلين وتكون مرخية`, en: `Softens and rests` }
+            ],
+            [
+              { ar: `التأثير في العظمة`, en: `Effect on Bone` },
+              { ar: `تسحب العظمة المتصلة بها`, en: `Pulls the attached bone` },
+              { ar: `لا تسحب؛ تسمح للعضلة المقابلة بالسحب`, en: `Does not pull; lets partner pull` }
+            ]
+          ]
+        },
+        {
+          id: `cmp_2`,
+          arTitle: `المقارنة الثانية: العضلة الداخلية (البايسبس) مقابل العضلة الخارجية (الترايسبس)`,
+          enTitle: `Comparison 2: Inner Muscle (Biceps) vs. Outer Muscle (Triceps)`,
+          headers: [
+            { ar: `وجه المقارنة`, en: `Aspect` },
+            { ar: `البايسبس (الداخلية)`, en: `Biceps (Inner)` },
+            { ar: `الترايسبس (الخارجية)`, en: `Triceps (Outer)` }
+          ],
+          rows: [
+            [
+              { ar: `الموقع في العضد`, en: `Position on Upper Arm` },
+              { ar: `الجهة الداخلية / الأمامية`, en: `Inner / Front side` },
+              { ar: `الجهة الخارجية / الخلفية`, en: `Outer / Back side` }
+            ],
+            [
+              { ar: `الحالة عند ثني الذراع`, en: `State During Bending` },
+              { ar: `تنقبض وتتصلب وتبرز`, en: `Contracts, hardens, bulges` },
+              { ar: `ترتخي وتلين وتستطيل`, en: `Relaxes, softens, lengthens` }
+            ],
+            [
+              { ar: `الحالة عند بسط الذراع`, en: `State During Straightening` },
+              { ar: `ترتخي وتلين وتستطيل`, en: `Relaxes, softens, lengthens` },
+              { ar: `تنقبض وتتصلب وتبرز`, en: `Contracts, hardens, bulges` }
+            ]
+          ]
+        }
+      ],
+
+      odd: [
+        {
+          id: `odd_1`,
+          arQ: `استخرج الكلمة الشاذة مع ذكر السبب:`,
+          enQ: `Find the odd word out and explain why:`,
+          words: [
+            { ar: `تنقبض`, en: `Contracts`, odd: false },
+            { ar: `تتصلب`, en: `Hardens`, odd: false },
+            { ar: `تبرز`, en: `Bulges`, odd: false },
+            { ar: `تستطيل`, en: `Lengthens`, odd: true }
+          ],
+          arExp: `الكلمة الشاذة: (تستطيل)؛ لأنها تصف حالة ارتخاء العضلة، بينما الكلمات الثلاث الأخرى (تنقبض، تتصلب، تبرز) تصف حالة انقباض العضلة.`,
+          enExp: `Odd word: "Lengthens" (تستطيل); it describes a relaxed muscle, whereas contracts, hardens, and bulges describe muscle contraction.`
+        },
+        {
+          id: `odd_2`,
+          arQ: `استخرج الكلمة الشاذة مع ذكر السبب:`,
+          enQ: `Find the odd word out and explain why:`,
+          words: [
+            { ar: `المرفق`, en: `Elbow`, odd: false },
+            { ar: `الركبة`, en: `Knee`, odd: false },
+            { ar: `البايسبس`, en: `Biceps`, odd: true },
+            { ar: `الكاحل`, en: `Ankle`, odd: false }
+          ],
+          arExp: `الكلمة الشاذة: (البايسبس)؛ لأنها عضلة، بينما المرفق والركبة والكاحل جميعها مفاصل.`,
+          enExp: `Odd word: "Biceps" (البايسبس); it is a muscle, while elbow, knee, and ankle are all joints.`
+        },
+        {
+          id: `odd_3`,
+          arQ: `استخرج الكلمة الشاذة مع ذكر السبب:`,
+          enQ: `Find the odd word out and explain why:`,
+          words: [
+            { ar: `ثني الذراع`, en: `Arm Bending`, odd: false },
+            { ar: `تقلص البايسبس`, en: `Biceps Contraction`, odd: false },
+            { ar: `بروز البايسبس`, en: `Biceps Bulging`, odd: false },
+            { ar: `انقباض الترايسبس`, en: `Triceps Contraction`, odd: true }
+          ],
+          arExp: `الكلمة الشاذة: (انقباض الترايسبس)؛ لأنه يحدث عند بسط الذراع، بينما البقية تحدث عند ثني الذراع.`,
+          enExp: `Odd phrase: "Triceps Contraction"; it occurs during arm straightening, while the rest occur during arm bending.`
+        },
+        {
+          id: `odd_4`,
+          arQ: `استخرج الكلمة الشاذة مع ذكر السبب:`,
+          enQ: `Find the odd word out and explain why:`,
+          words: [
+            { ar: `العضد`, en: `Upper Arm Bone`, odd: false },
+            { ar: `الساعد`, en: `Forearm Bones`, odd: false },
+            { ar: `الهيكل الداعم`, en: `Support Frame`, odd: false },
+            { ar: `الارتخاء`, en: `Relaxation`, odd: true }
+          ],
+          arExp: `الكلمة الشاذة: (الارتخاء)؛ لأنه حالة من حالات العضلات، بينما الكلمات الأخرى تتعلق بالعظام والدعامة الصلبة.`,
+          enExp: `Odd word: "Relaxation"; it is a muscle state, while the others refer to bones and rigid support.`
+        }
+      ],
+
+      count: [
+        {
+          id: `cnt_1`,
+          arQ: `حدد عدد العضلات المتقابلة الرئيسية في العضد التي تتبادل العمل لثني الذراع وبسطها (البايسبس والترايسبس).`,
+          enQ: `Identify the number of opposing main muscles in the upper arm that trade roles to bend and straighten the forearm (biceps and triceps).`,
+          answer: 2,
+          arExp: `العدد هو (2): عضلتان متقابلتان هما العضلة الداخلية (البايسبس) والعضلة الخارجية (الترايسبس).`,
+          enExp: `Number: 2 — the two opposing muscles are the inner muscle (biceps) and outer muscle (triceps).`
+        },
+        {
+          id: `cnt_2`,
+          arQ: `حدد عدد المكونات الأساسية المتعاونة لإنتاج الحركة في درسنا (العظام، العضلات، المفاصل).`,
+          enQ: `Identify the number of core components working together to produce movement in our lesson (bones, muscles, joints).`,
+          answer: 3,
+          arExp: `العدد هو (3): ثلاثة مكونات أساسية (العظام + العضلات + المفاصل).`,
+          enExp: `Number: 3 — bones, muscles, and joints.`
+        },
+        {
+          id: `cnt_3`,
+          arQ: `حدد عدد العضلات التي تنقبض في اللحظة الواحدة من زوج (البايسبس والترايسبس) عند ثني الذراع.`,
+          enQ: `Identify how many muscles in the biceps–triceps pair contract at one time when bending the arm.`,
+          answer: 1,
+          arExp: `العدد هو (1): عضلة واحدة فقط تنقبض (البايسبس) بينما ترتخي الأخرى (الترايسبس).`,
+          enExp: `Number: 1 — only one muscle contracts (the biceps) while the other relaxes (the triceps).`
+        },
+        {
+          id: `cnt_4`,
+          arQ: `حدد عدد المفاصل الرئيسية في الساق التي تنثني وتنبسط للتعاون أثناء القفز (الورك، الركبة، الكاحل).`,
+          enQ: `Identify the number of main leg joints that bend and straighten together during jumping (hip, knee, ankle).`,
+          answer: 3,
+          arExp: `العدد هو (3): ثلاثة مفاصل رئيسية في كل ساق (الورك، الركبة، الكاحل).`,
+          enExp: `Number: 3 — hip, knee, and ankle joints.`
+        }
+      ],
+
+      essay: [
+        {
+          id: `essay_1`,
+          arQ: `اشرح بالتفصيل ما يحدث في ذراعك منذ لحظة ثنيها لرفع كتاب حتى لحظة بسطها لوضع الكتاب، ذاكراً دور العظام والمفصل والعضلتين.`,
+          enQ: `Explain in detail what happens in your arm from bending it to lift a book until straightening it to place the book down, mentioning the bones, joint, and both muscles.`,
+          arModel: `1) عند ثني الذراع لرفع الكتاب: تنقبض العضلة الداخلية (البايسبس) فتقصر وتتصلب وتبرز لتسحب عظام الساعد للأعلى حول مفصل المرفق، وفي الوقت نفسه ترتخي العضلة الخارجية (الترايسبس) وتلين وتستطيل.\n2) عند بسط الذراع لوضع الكتاب: تتبدل الأدوار، فتنقبض العضلة الخارجية (الترايسبس) وتتصلب وتبرز لتسحب الساعد وتفرد الذراع، بينما ترتخي العضلة الداخلية (البايسبس) وتلين وتستطيل؛ وكل ذلك يدور بسلاسة عند مفصل المرفق المدعوم بعظام العضد والساعد الصلبة.`,
+          enModel: `1) When bending the arm to lift the book: the inner muscle (biceps) contracts—shortening, hardening, and bulging—to pull the forearm bones upward around the elbow joint, while the outer muscle (triceps) relaxes, softens, and lengthens.\n2) When straightening the arm to set the book down: roles swap—the triceps contracts, hardens, and bulges to pull the arm straight while the biceps relaxes, softens, and lengthens, all pivoting smoothly at the elbow joint supported by rigid arm bones.`
+        },
+        {
+          id: `essay_2`,
+          arQ: `كيف تتعاون العظام والعضلات والمفاصل معاً عندما نركض أو نقفز؟`,
+          enQ: `How do bones, muscles, and joints cooperate together when we run or jump?`,
+          arModel: `توفر العظام الصلبة الهيكل الداعم وأذرع الرفع؛ وتسمح المفاصل (مثل الورك والركبة والكاحل في الساقين، والكتف والمرفق في الذراعين) بالانثناء والاستقامة في الزوايا المناسبة؛ بينما تنقبض العضلات وترتخي في أزواج متقابلة لتسحب العظام وتدفع الأرض عند الركض والقفز وتمتص الصدمة عند الهبوط، مع تأرجح الذراعين لحفظ التوازن.`,
+          enModel: `Rigid bones provide the support frame and levers; joints (hip, knee, ankle in the legs, and shoulder, elbow in the arms) allow smooth bending and straightening; and muscles contract and relax in opposing pairs to pull bones, push off the ground during running and jumping, absorb landing impact, and swing the arms for balance.`
+        },
+        {
+          id: `essay_3`,
+          arQ: `لماذا لا يكفي وجود عضلة واحدة في العضد لتحريك الذراع في الاتجاهين (الثني والبسط)؟`,
+          enQ: `Why is a single muscle in the upper arm not enough to move the arm in both directions (bending and straightening)?`,
+          arModel: `لأن كل عضلة قادرة على إنتاج قوة سحب فقط عندما تنقبض ولا تستطيع دفع العظمة للخلف؛ لذلك لو وُجدت البايسبس وحدها لأمكن ثني الذراع لكنها لن تعود مستقيمة بالعضلة نفسها، ومن هنا تأتي أهمية وجود الترايسبس كعضلة مقابلة تسحب الساعد في الاتجاه المعاكس.`,
+          enModel: `Because a muscle can only produce a pulling force when contracting and cannot push a bone back; if only the biceps existed, the arm could bend but could not actively pull straight again—which is why the opposing triceps is needed to pull the forearm back.`
+        }
+      ]
+    };
+
+    /* ============================================================
+       2. STATE MANAGEMENT & PERSISTENCE
+       ============================================================ */
+    const APP_STATE = {
+      langMode: `bilingual`,
+      armAngle: 45,
+      armSkin: true,
+      armAuto: false,
+      motionMode: `run`,
+      motionSpeed: 1.0,
+      motionXray: false,
+      motionPaused: false,
+      glossaryCat: `all`,
+      glossaryQuery: ``,
+      diagramPart: `biceps_flex`,
+      showAllModels: false,
+      answers: {}
+    };
+
+    function saveStateSoon() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          langMode: APP_STATE.langMode,
+          armAngle: APP_STATE.armAngle,
+          motionMode: APP_STATE.motionMode,
+          motionSpeed: APP_STATE.motionSpeed,
+          motionXray: APP_STATE.motionXray,
+          diagramPart: APP_STATE.diagramPart,
+          answers: APP_STATE.answers
+        }).catch(function () {});
+      }
+    }
+
+    function restoreAppState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.langMode) APP_STATE.langMode = saved.langMode;
+      if (typeof saved.armAngle === `number`) APP_STATE.armAngle = saved.armAngle;
+      if (saved.motionMode) APP_STATE.motionMode = saved.motionMode;
+      if (typeof saved.motionSpeed === `number`) APP_STATE.motionSpeed = saved.motionSpeed;
+      if (typeof saved.motionXray === `boolean`) APP_STATE.motionXray = saved.motionXray;
+      if (saved.diagramPart && DIAGRAM_PARTS[saved.diagramPart]) APP_STATE.diagramPart = saved.diagramPart;
+      if (saved.answers && typeof saved.answers === `object`) APP_STATE.answers = saved.answers;
+    }
+
+    /* ============================================================
+       3. HELPER: READ CSS TOKENS FOR 3D MATERIALS
+       ============================================================ */
+    function getToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    /* ============================================================
+       4. LANGUAGE MODE, GLOSSARY & DIAGRAM HANDLERS
+       ============================================================ */
+    function setLanguageMode(mode) {
+      APP_STATE.langMode = mode;
+      document.body.setAttribute(`data-lang-mode`, mode);
+      const btns = document.querySelectorAll(`[data-lang]`);
+      btns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-lang`) === mode ? `true` : `false`);
+      });
+      saveStateSoon();
+    }
+
+    function makeGlossarySVG(artType) {
+      const wrapStart = `<svg width="160" height="96" viewBox="0 0 160 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+      const wrapEnd = `</svg>`;
+      if (artType === `bone`) {
+        return wrapStart + `
+          <circle cx="38" cy="30" r="11" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="44" cy="22" r="9" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="122" cy="66" r="11" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="116" cy="74" r="9" fill="var(--bone-ivory)" stroke="var(--on-surface)" stroke-width="3"/>
+          <path d="M44 30L116 66" stroke="var(--on-surface)" stroke-width="16" stroke-linecap="round"/>
+          <path d="M44 30L116 66" stroke="var(--bone-ivory)" stroke-width="10" stroke-linecap="round"/>
+        ` + wrapEnd;
+      }
+      if (artType === `muscle` || artType === `contract` || artType === `biceps`) {
+        return wrapStart + `
+          <path d="M24 62L136 34" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="80" cy="48" rx="36" ry="20" transform="rotate(-14 80 48)" fill="var(--muscle-active)" stroke="var(--on-surface)" stroke-width="3"/>
+          <path d="M58 44C74 38 90 36 102 39" stroke="var(--surface-container-low)" stroke-width="3.5" stroke-linecap="round"/>
+        ` + wrapEnd;
+      }
+      if (artType === `relax` || artType === `triceps`) {
+        return wrapStart + `
+          <path d="M22 48H138" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="80" cy="48" rx="44" ry="10" fill="var(--muscle-relaxed)" stroke="var(--on-surface)" stroke-width="3"/>
+        ` + wrapEnd;
+      }
+      if (artType === `joint`) {
+        return wrapStart + `
+          <path d="M28 24L74 48" stroke="var(--on-surface)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M28 24L74 48" stroke="var(--bone-ivory)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M86 48L132 72" stroke="var(--on-surface)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M86 48L132 72" stroke="var(--bone-ivory)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="80" cy="48" r="15" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3"/>
+          <circle cx="80" cy="48" r="6" fill="var(--surface-container-low)"/>
+        ` + wrapEnd;
+      }
+      if (artType === `flex`) {
+        return wrapStart + `
+          <line x1="48" y1="20" x2="48" y2="74" stroke="var(--on-surface)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="48" y1="20" x2="48" y2="74" stroke="var(--bone-ivory)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="48" y1="74" x2="112" y2="44" stroke="var(--on-surface)" stroke-width="10" stroke-linecap="round"/>
+          <line x1="48" y1="74" x2="112" y2="44" stroke="var(--bone-ivory)" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="64" cy="46" rx="13" ry="22" fill="var(--muscle-active)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="48" cy="74" r="9" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        ` + wrapEnd;
+      }
+      if (artType === `extend`) {
+        return wrapStart + `
+          <line x1="80" y1="14" x2="80" y2="82" stroke="var(--on-surface)" stroke-width="11" stroke-linecap="round"/>
+          <line x1="80" y1="14" x2="80" y2="82" stroke="var(--bone-ivory)" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="62" cy="36" rx="11" ry="20" fill="var(--muscle-active)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <ellipse cx="96" cy="36" rx="6" ry="22" fill="var(--muscle-relaxed)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="80" cy="48" r="8" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        ` + wrapEnd;
+      }
+      if (artType === `run`) {
+        return wrapStart + `
+          <circle cx="82" cy="20" r="10" fill="var(--char-suit)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M80 32L72 56L48 76M72 56L104 64L114 82" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 38L102 44L112 32M78 38L54 46L44 34" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        ` + wrapEnd;
+      }
+      return wrapStart + `
+        <circle cx="80" cy="18" r="10" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <path d="M80 28V54M80 54L62 72L68 84M80 54L98 72L92 84" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M80 34L54 20M80 34L106 20" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 86H120" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+      ` + wrapEnd;
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+      const q = APP_STATE.glossaryQuery.trim().toLowerCase();
+      const cat = APP_STATE.glossaryCat;
+
+      const filtered = GLOSSARY_DATA.filter(function (item) {
+        const matchCat = (cat === `all` || item.cat === cat);
+        const hay = `${item.arTitle} ${item.enTitle} ${item.arDef} ${item.enDef}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card"><strong class="ar-main">لا توجد نتائج مطابقة للبحث.</strong><span class="en-sub">No matching glossary terms found.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        return `
+          <article class="card interactive">
+            <div class="glossary-art">${makeGlossarySVG(item.artType)}</div>
+            <span class="tag-pill">
+              <span class="ar-main">${item.arTag}</span>
+              <bdi dir="ltr" class="en-inline"> · ${item.enTag}</bdi>
+            </span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">${item.arTitle}</span>
+              <span class="en-sub">${item.enTitle}</span>
+            </h3>
+            <p style="margin: 0; font-size: 0.95em; color: var(--on-surface-variant);">
+              <span class="ar-main">${item.arDef}</span>
+              <span class="en-sub">${item.enDef}</span>
+            </p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function filterGlossary(cat) {
+      APP_STATE.glossaryCat = cat;
+      const btns = document.querySelectorAll(`[data-gcat]`);
+      btns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-gcat`) === cat ? `true` : `false`);
+      });
+      renderGlossary();
+    }
+
+    function searchGlossary(val) {
+      APP_STATE.glossaryQuery = val;
+      renderGlossary();
+    }
+
+    function selectDiagramPart(partKey) {
+      const info = DIAGRAM_PARTS[partKey];
+      if (!info) return;
+      APP_STATE.diagramPart = partKey;
+
+      const btns = document.querySelectorAll(`[data-dpart]`);
+      btns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-dpart`) === partKey ? `true` : `false`);
+      });
+
+      const tagEl = document.getElementById(`diagram-part-tag`);
+      const titleEl = document.getElementById(`diagram-part-title`);
+      const bodyEl = document.getElementById(`diagram-part-body`);
+      const pairEl = document.getElementById(`diagram-part-pair`);
+
+      if (tagEl) tagEl.innerHTML = `<span class="ar-main">${info.arTag}</span> <bdi dir="ltr" class="en-inline"> · ${info.enTag}</bdi>`;
+      if (titleEl) titleEl.innerHTML = `<span class="ar-main">${info.arTitle}</span><span class="en-sub">${info.enTitle}</span>`;
+      if (bodyEl) bodyEl.innerHTML = `<p style="margin: 0;"><span class="ar-main">${info.arBody}</span><span class="en-sub">${info.enBody}</span></p>`;
+      if (pairEl) pairEl.innerHTML = `<span class="ar-main">${info.arPair}</span><span class="en-sub">${info.enPair}</span>`;
+      saveStateSoon();
+    }
+
+    /* ============================================================
+       5. PIXAR 3D ENGINE — SCENE 1: ARM BIOMECHANICS STUDIO
+       ============================================================ */
+    let armEngine = null;
+
+    function initArm3D() {
+      const wrap = document.getElementById(`arm-canvas-wrap`);
+      const canvas = document.getElementById(`arm-canvas`);
+      if (!wrap || !canvas) return;
+
+      let renderer = null;
+      let useFallback2D = false;
+
+      if (typeof THREE !== `undefined`) {
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        } catch (e) {
+          useFallback2D = true;
+        }
+      } else {
+        useFallback2D = true;
+      }
+
+      if (useFallback2D) {
+        startArm2DFallback(wrap, canvas);
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(wrap.clientHeight, 300), 0.1, 100);
+      camera.position.set(0.2, 0.35, 5.4);
+
+      function resizeArm() {
+        const w = wrap.clientWidth || 500;
+        const h = wrap.clientHeight || 420;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resizeArm();
+      window.addEventListener(`resize`, resizeArm);
+
+      // Pixar 3-point warm studio lighting
+      const hemi = new THREE.HemisphereLight(getToken(`--light-sky`, `#dff4ff`), getToken(`--light-ground`, `#e5d2eb`), 1.05);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(getToken(`--light-key`, `#fff5e6`), 1.65);
+      keyLight.position.set(4, 6, 5);
+      keyLight.castShadow = true;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(getToken(`--light-rim`, `#4cc9f0`), 0.85);
+      rimLight.position.set(-4, 2, -4);
+      scene.add(rimLight);
+
+      // Studio Pedestal
+      const floorGeo = new THREE.CylinderGeometry(2.4, 2.55, 0.22, 48);
+      const floorMat = new THREE.MeshStandardMaterial({ color: getToken(`--stage-floor`, `#efe3f7`), roughness: 0.65 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.position.y = -2.05;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Root Arm Assembly (allows orbiting)
+      const rig = new THREE.Group();
+      rig.position.set(-0.35, 0.2, 0);
+      rig.rotation.y = 0.35;
+      scene.add(rig);
+
+      const boneMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--bone-ivory`, `#fff6e8`),
+        roughness: 0.32,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.25
+      });
+
+      const jointMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--joint-glow`, `#00a8e8`),
+        emissive: getToken(`--joint-glow`, `#00a8e8`),
+        emissiveIntensity: 0.22,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.88
+      });
+
+      const tendonMat = new THREE.MeshStandardMaterial({
+        color: getToken(`--muscle-tendon`, `#f7eef5`),
+        roughness: 0.45
+      });
+
+      const colActive = new THREE.Color(getToken(`--muscle-active`, `#d92662`));
+      const colRelaxed = new THREE.Color(getToken(`--muscle-relaxed`, `#f28ba8`));
+
+      const bicepsMat = new THREE.MeshPhysicalMaterial({
+        color: colRelaxed.clone(),
+        roughness: 0.35,
+        clearcoat: 0.3
+      });
+
+      const tricepsMat = new THREE.MeshPhysicalMaterial({
+        color: colActive.clone(),
+        roughness: 0.35,
+        clearcoat: 0.3
+      });
+
+      // Shoulder Joint & Humerus (Upper Arm)
+      const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.28, 32, 32), jointMat);
+      shoulderBall.position.set(0, 1.35, 0);
+      rig.add(shoulderBall);
+
+      const humerusShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 1.85, 28), boneMat);
+      humerusShaft.position.set(0, 0.35, 0);
+      humerusShaft.castShadow = true;
+      rig.add(humerusShaft);
+
+      const humerusTop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), boneMat);
+      humerusTop.position.set(0, 1.25, 0);
+      rig.add(humerusTop);
+
+      const humerusBottom = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), boneMat);
+      humerusBottom.position.set(0, -0.58, 0);
+      rig.add(humerusBottom);
+
+      // Upper Arm Translucent Skin Shell
+      const skinMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--skin-shell`, `#ffdcc8`),
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.5,
+        depthWrite: false
+      });
+      const upperSkin = new THREE.Mesh(new THREE.CapsuleGeometry(0.47, 1.45, 16, 32), skinMat);
+      upperSkin.position.set(0.02, 0.38, 0);
+      rig.add(upperSkin);
+
+      // Biceps Muscle Belly (Front/+X side)
+      const bicepsGroup = new THREE.Group();
+      bicepsGroup.position.set(0.27, 0.38, 0);
+      const bicepsBelly = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 32), bicepsMat);
+      bicepsBelly.scale.set(0.75, 2.3, 0.85);
+      bicepsBelly.castShadow = true;
+      bicepsGroup.add(bicepsBelly);
+
+      const bicepsTendonTop = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.45, 16), tendonMat);
+      bicepsTendonTop.position.set(-0.08, 0.72, 0);
+      bicepsTendonTop.rotation.z = 0.2;
+      bicepsGroup.add(bicepsTendonTop);
+      rig.add(bicepsGroup);
+
+      // Triceps Muscle Belly (Back/-X side)
+      const tricepsGroup = new THREE.Group();
+      tricepsGroup.position.set(-0.26, 0.4, 0);
+      const tricepsBelly = new THREE.Mesh(new THREE.SphereGeometry(0.21, 32, 32), tricepsMat);
+      tricepsBelly.scale.set(0.75, 2.3, 0.85);
+      tricepsBelly.castShadow = true;
+      tricepsGroup.add(tricepsBelly);
+
+      const tricepsTendonTop = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.45, 16), tendonMat);
+      tricepsTendonTop.position.set(0.08, 0.72, 0);
+      tricepsTendonTop.rotation.z = -0.2;
+      tricepsGroup.add(tricepsTendonTop);
+      rig.add(tricepsGroup);
+
+      // Elbow Pivot
+      const elbowPivot = new THREE.Group();
+      elbowPivot.position.set(0, -0.62, 0);
+      rig.add(elbowPivot);
+
+      const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.25, 32, 32), jointMat);
+      elbowPivot.add(elbowJoint);
+
+      // Forearm Bones (Radius & Ulna)
+      const radiusBone = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.075, 1.65, 24), boneMat);
+      radiusBone.position.set(0.07, -0.88, 0.04);
+      radiusBone.castShadow = true;
+      elbowPivot.add(radiusBone);
+
+      const ulnaBone = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.07, 1.65, 24), boneMat);
+      ulnaBone.position.set(-0.06, -0.88, -0.04);
+      ulnaBone.castShadow = true;
+      elbowPivot.add(ulnaBone);
+
+      // Forearm Skin Shell
+      const forearmSkin = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.35, 16, 28), skinMat);
+      forearmSkin.position.set(0, -0.9, 0);
+      elbowPivot.add(forearmSkin);
+
+      // Stylized Pixar Hand
+      const handGroup = new THREE.Group();
+      handGroup.position.set(0, -1.82, 0);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), new THREE.MeshPhysicalMaterial({
+        color: getToken(`--skin-shell`, `#ffdcc8`),
+        roughness: 0.45,
+        clearcoat: 0.15
+      }));
+      palm.scale.set(0.9, 1.15, 0.55);
+      handGroup.add(palm);
+
+      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.18, 12, 16), palm.material);
+      thumb.position.set(0.22, 0.04, 0.05);
+      thumb.rotation.z = -0.5;
+      handGroup.add(thumb);
+      elbowPivot.add(handGroup);
+
+      // Orbit interaction
+      let dragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      wrap.addEventListener(`pointerdown`, function (e) {
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener(`pointermove`, function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        rig.rotation.y += dx * 0.01;
+        rig.rotation.x = Math.max(-0.45, Math.min(0.45, rig.rotation.x + dy * 0.008));
+      });
+      window.addEventListener(`pointerup`, function () { dragging = false; });
+
+      armEngine = {
+        targetAngle: APP_STATE.armAngle,
+        currentAngle: APP_STATE.armAngle,
+        clock: 0,
+        setSkin: function (on) {
+          upperSkin.visible = on;
+          forearmSkin.visible = on;
+        }
+      };
+
+      function animateArm() {
+        requestAnimationFrame(animateArm);
+        armEngine.clock += 0.025;
+
+        if (APP_STATE.armAuto) {
+          const autoAngle = 65 + 60 * Math.sin(armEngine.clock);
+          APP_STATE.armAngle = Math.round(autoAngle);
+          armEngine.targetAngle = autoAngle;
+          const slider = document.getElementById(`arm-slider`);
+          if (slider) slider.value = APP_STATE.armAngle;
+          updateArmUI(APP_STATE.armAngle);
+        }
+
+        armEngine.currentAngle += (armEngine.targetAngle - armEngine.currentAngle) * 0.14;
+        const flex = Math.max(0, Math.min(1, armEngine.currentAngle / 130));
+
+        // Rotate forearm around elbow pivot (+Z bends upward toward +X front)
+        elbowPivot.rotation.z = flex * 2.15;
+
+        // Biceps contracts when flexing: shorter Y, thicker/bulging X & Z
+        const biLen = 2.55 - flex * 0.95;
+        const biBulge = 0.62 + flex * 0.72;
+        bicepsBelly.scale.set(biBulge, biLen, biBulge * 1.05);
+        bicepsGroup.position.x = 0.24 + flex * 0.08;
+        bicepsMat.color.copy(colRelaxed).lerp(colActive, flex);
+        bicepsMat.clearcoat = 0.2 + flex * 0.6;
+
+        // Triceps contracts when straightening (1 - flex)
+        const triAct = 1 - flex;
+        const triLen = 2.55 - triAct * 0.9;
+        const triBulge = 0.58 + triAct * 0.68;
+        tricepsBelly.scale.set(triBulge, triLen, triBulge * 1.05);
+        tricepsGroup.position.x = -0.23 - triAct * 0.07;
+        tricepsMat.color.copy(colRelaxed).lerp(colActive, triAct);
+        tricepsMat.clearcoat = 0.2 + triAct * 0.6;
+
+        // Subtle elbow glow pulse
+        jointMat.emissiveIntensity = 0.18 + Math.sin(armEngine.clock * 2) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+      animateArm();
+    }
+
+    function startArm2DFallback(wrap, canvas) {
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+      let t = 0;
+      function draw() {
+        requestAnimationFrame(draw);
+        t += 0.03;
+        if (APP_STATE.armAuto) {
+          APP_STATE.armAngle = Math.round(65 + 60 * Math.sin(t));
+          const slider = document.getElementById(`arm-slider`);
+          if (slider) slider.value = APP_STATE.armAngle;
+          updateArmUI(APP_STATE.armAngle);
+        }
+        canvas.width = wrap.clientWidth || 480;
+        canvas.height = wrap.clientHeight || 380;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const flex = APP_STATE.armAngle / 130;
+        const cx = w * 0.45;
+        const sy = h * 0.22;
+        const ey = h * 0.56;
+        const rad = flex * 2.1;
+        const fx = cx + Math.sin(rad) * (h * 0.34);
+        const fy = ey + Math.cos(rad) * (h * 0.34);
+
+        // Bones
+        ctx.lineCap = `round`;
+        ctx.strokeStyle = getToken(`--bone-ivory`, `#fff6e8`);
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(cx, sy); ctx.lineTo(cx, ey); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, ey); ctx.lineTo(fx, fy); ctx.stroke();
+
+        // Biceps
+        ctx.fillStyle = flex > 0.5 ? getToken(`--muscle-active`, `#d92662`) : getToken(`--muscle-relaxed`, `#f28ba8`);
+        ctx.beginPath();
+        ctx.ellipse(cx + 22, (sy + ey) * 0.5, 10 + flex * 16, 48 - flex * 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Triceps
+        ctx.fillStyle = flex <= 0.5 ? getToken(`--muscle-active`, `#d92662`) : getToken(`--muscle-relaxed`, `#f28ba8`);
+        ctx.beginPath();
+        ctx.ellipse(cx - 22, (sy + ey) * 0.5, 10 + (1 - flex) * 16, 48 - (1 - flex) * 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Elbow Joint
+        ctx.fillStyle = getToken(`--joint-glow`, `#00a8e8`);
+        ctx.beginPath(); ctx.arc(cx, ey, 14, 0, Math.PI * 2); ctx.fill();
+      }
+      draw();
+    }
+
+    function setArmAngleFromSlider(val) {
+      APP_STATE.armAuto = false;
+      const autoBtn = document.getElementById(`btn-arm-auto`);
+      if (autoBtn) autoBtn.setAttribute(`aria-pressed`, `false`);
+      const num = Math.max(0, Math.min(130, Number(val)));
+      APP_STATE.armAngle = num;
+      if (armEngine) armEngine.targetAngle = num;
+      updateArmUI(num);
+      saveStateSoon();
+    }
+
+    function animateArmPreset(angle) {
+      APP_STATE.armAuto = false;
+      const autoBtn = document.getElementById(`btn-arm-auto`);
+      if (autoBtn) autoBtn.setAttribute(`aria-pressed`, `false`);
+      APP_STATE.armAngle = angle;
+      const slider = document.getElementById(`arm-slider`);
+      if (slider) slider.value = angle;
+      if (armEngine) armEngine.targetAngle = angle;
+      updateArmUI(angle);
+      saveStateSoon();
+    }
+
+    function toggleArmSkin() {
+      APP_STATE.armSkin = !APP_STATE.armSkin;
+      const btn = document.getElementById(`btn-arm-skin`);
+      if (btn) btn.setAttribute(`aria-pressed`, APP_STATE.armSkin ? `true` : `false`);
+      if (armEngine) armEngine.setSkin(APP_STATE.armSkin);
+    }
+
+    function toggleArmAuto() {
+      APP_STATE.armAuto = !APP_STATE.armAuto;
+      const btn = document.getElementById(`btn-arm-auto`);
+      if (btn) btn.setAttribute(`aria-pressed`, APP_STATE.armAuto ? `true` : `false`);
+    }
+
+    function updateArmUI(angle) {
+      const pct = Math.round((angle / 130) * 100);
+      const triPct = 100 - pct;
+
+      const angleEl = document.getElementById(`arm-angle-readout`);
+      const pctEl = document.getElementById(`arm-percent-text`);
+      const phaseEl = document.getElementById(`arm-phase-badge`);
+      if (angleEl) angleEl.textContent = `${angle}°`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const biMeter = document.getElementById(`biceps-meter`);
+      const biChip = document.getElementById(`biceps-chip`);
+      const biBar = document.getElementById(`biceps-bar`);
+      const biDesc = document.getElementById(`biceps-desc`);
+
+      const triMeter = document.getElementById(`triceps-meter`);
+      const triChip = document.getElementById(`triceps-chip`);
+      const triBar = document.getElementById(`triceps-bar`);
+      const triDesc = document.getElementById(`triceps-desc`);
+
+      if (biBar) biBar.style.width = `${Math.max(12, pct)}%`;
+      if (triBar) triBar.style.width = `${Math.max(12, triPct)}%`;
+
+      const isBent = angle >= 70;
+      const isStraight = angle <= 50;
+
+      if (phaseEl) {
+        if (isBent) {
+          phaseEl.innerHTML = `<span class="ar-main">وضع ثني الذراع</span><bdi dir="ltr" class="en-inline"> · Bending (Flexion)</bdi>`;
+        } else if (isStraight) {
+          phaseEl.innerHTML = `<span class="ar-main">وضع بسط الذراع</span><bdi dir="ltr" class="en-inline"> · Straightening (Extension)</bdi>`;
+        } else {
+          phaseEl.innerHTML = `<span class="ar-main">حركة انتقالية</span><bdi dir="ltr" class="en-inline"> · Mid Transition</bdi>`;
+        }
+      }
+
+      if (pct >= 50) {
+        if (biMeter) biMeter.setAttribute(`data-state`, `contracted`);
+        if (biChip) {
+          biChip.className = `status-chip contracted`;
+          biChip.innerHTML = `<span class="ar-main">منقبضة وصلبة وبارزة</span><bdi dir="ltr" class="en-inline"> · Contracted</bdi>`;
+        }
+        if (biDesc) {
+          biDesc.innerHTML = `<span class="ar-main">تنقبض وتقصر وتتصلب وتبرز لتسحب عظام الساعد نحو الأعلى.</span><span class="en-sub">Contracts, shortens, hardens, and bulges to pull the forearm up.</span>`;
+        }
+        if (triMeter) triMeter.setAttribute(`data-state`, `relaxed`);
+        if (triChip) {
+          triChip.className = `status-chip relaxed`;
+          triChip.innerHTML = `<span class="ar-main">مرتخية ولينة ومستطيلة</span><bdi dir="ltr" class="en-inline"> · Relaxed</bdi>`;
+        }
+        if (triDesc) {
+          triDesc.innerHTML = `<span class="ar-main">ترتخي وتلين وتستطيل في الجهة الخارجية لتسمح بثني الذراع.</span><span class="en-sub">Relaxes, softens, and lengthens on the outer side to allow bending.</span>`;
+        }
+      } else {
+        if (biMeter) biMeter.setAttribute(`data-state`, `relaxed`);
+        if (biChip) {
+          biChip.className = `status-chip relaxed`;
+          biChip.innerHTML = `<span class="ar-main">مرتخية ولينة ومستطيلة</span><bdi dir="ltr" class="en-inline"> · Relaxed</bdi>`;
+        }
+        if (biDesc) {
+          biDesc.innerHTML = `<span class="ar-main">ترتخي وتلين وتستطيل عندما تعود الذراع للاستقامة.</span><span class="en-sub">Relaxes, softens, and lengthens as the arm straightens.</span>`;
+        }
+        if (triMeter) triMeter.setAttribute(`data-state`, `contracted`);
+        if (triChip) {
+          triChip.className = `status-chip contracted`;
+          triChip.innerHTML = `<span class="ar-main">منقبضة وصلبة وبارزة</span><bdi dir="ltr" class="en-inline"> · Contracted</bdi>`;
+        }
+        if (triDesc) {
+          triDesc.innerHTML = `<span class="ar-main">تنقبض وتتصلب وتبرز لتسحب الساعد وتبسط الذراع.</span><span class="en-sub">Contracts, hardens, and bulges to pull the arm straight.</span>`;
+        }
+      }
+    }
+
+    /* ============================================================
+       6. PIXAR 3D ENGINE — SCENE 2: RUNNING & JUMPING CHARACTER
+       ============================================================ */
+    let motionEngine = null;
+
+    function initMotion3D() {
+      const wrap = document.getElementById(`motion-canvas-wrap`);
+      const canvas = document.getElementById(`motion-canvas`);
+      if (!wrap || !canvas) return;
+
+      let renderer = null;
+      let useFallback2D = false;
+
+      if (typeof THREE !== `undefined`) {
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+        } catch (e) {
+          useFallback2D = true;
+        }
+      } else {
+        useFallback2D = true;
+      }
+
+      if (useFallback2D) {
+        startMotion2DFallback(wrap, canvas);
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / Math.max(wrap.clientHeight, 300), 0.1, 100);
+      camera.position.set(0.4, 1.35, 6.4);
+      camera.lookAt(0, 0.5, 0);
+
+      function resizeMotion() {
+        const w = wrap.clientWidth || 500;
+        const h = wrap.clientHeight || 420;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resizeMotion();
+      window.addEventListener(`resize`, resizeMotion);
+
+      const hemi = new THREE.HemisphereLight(getToken(`--light-sky`, `#dff4ff`), getToken(`--light-ground`, `#e5d2eb`), 1.1);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(getToken(`--light-key`, `#fff5e6`), 1.6);
+      key.position.set(4, 7, 5);
+      key.castShadow = true;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(getToken(`--light-rim`, `#4cc9f0`), 0.85);
+      rim.position.set(-4, 3, -4);
+      scene.add(rim);
+
+      // Studio Circular Floor
+      const stageFloor = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.5, 2.65, 0.2, 48),
+        new THREE.MeshStandardMaterial({ color: getToken(`--stage-floor`, `#efe3f7`), roughness: 0.7 })
+      );
+      stageFloor.position.y = -1.65;
+      stageFloor.receiveShadow = true;
+      scene.add(stageFloor);
+
+      const stageRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.15, 0.04, 16, 64),
+        new THREE.MeshStandardMaterial({ color: getToken(`--stage-ring`, `#d9bfe8`), roughness: 0.5 })
+      );
+      stageRing.rotation.x = Math.PI / 2;
+      stageRing.position.y = -1.54;
+      scene.add(stageRing);
+
+      // Character Root
+      const charOrbit = new THREE.Group();
+      charOrbit.rotation.y = 0.55;
+      scene.add(charOrbit);
+
+      const charRoot = new THREE.Group();
+      charOrbit.add(charRoot);
+
+      const suitMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--char-suit`, `#7c52aa`),
+        roughness: 0.35,
+        clearcoat: 0.25,
+        transparent: true,
+        opacity: 1.0
+      });
+      const accentMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--char-accent`, `#0096cc`),
+        roughness: 0.35,
+        clearcoat: 0.3,
+        transparent: true,
+        opacity: 1.0
+      });
+      const skinMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--skin-shell`, `#ffdcc8`),
+        roughness: 0.45,
+        clearcoat: 0.12
+      });
+      const shoeMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--char-shoe`, `#c2207f`),
+        roughness: 0.3,
+        clearcoat: 0.4
+      });
+      const boneMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--bone-ivory`, `#fff6e8`),
+        roughness: 0.3,
+        clearcoat: 0.4
+      });
+      const jointMat = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--joint-glow`, `#00a8e8`),
+        emissive: getToken(`--joint-glow`, `#00a8e8`),
+        emissiveIntensity: 0.35
+      });
+      const muscleMatL = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--muscle-active`, `#d92662`),
+        emissive: getToken(`--muscle-active`, `#d92662`),
+        emissiveIntensity: 0.15
+      });
+      const muscleMatR = new THREE.MeshPhysicalMaterial({
+        color: getToken(`--muscle-active`, `#d92662`),
+        emissive: getToken(`--muscle-active`, `#d92662`),
+        emissiveIntensity: 0.15
+      });
+
+      // Torso
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.25, 0);
+      charRoot.add(torsoGroup);
+
+      const torsoMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.62, 16, 28), suitMat);
+      torsoMesh.castShadow = true;
+      torsoGroup.add(torsoMesh);
+
+      // Internal Spine Bone (visible in X-Ray)
+      const spineBone = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 16), boneMat);
+      torsoGroup.add(spineBone);
+
+      // Pixar Head
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.88, 0);
+      torsoGroup.add(headGroup);
+
+      const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), skinMat);
+      headSphere.castShadow = true;
+      headGroup.add(headSphere);
+
+      const capMesh = new THREE.Mesh(new THREE.SphereGeometry(0.435, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.48), accentMat);
+      capMesh.rotation.x = -0.22;
+      headGroup.add(capMesh);
+
+      // Glossy Pixar Eyes
+      const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: getToken(`--bone-ivory`, `#fff6e8`), roughness: 0.1 });
+      const pupilMat = new THREE.MeshStandardMaterial({ color: getToken(`--on-surface`, `#2e1a28`), roughness: 0.05 });
+      [-0.14, 0.14].forEach(function (ex) {
+        const ew = new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 18), eyeWhiteMat);
+        ew.position.set(ex, 0.02, 0.36);
+        headGroup.add(ew);
+        const ep = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 16), pupilMat);
+        ep.position.set(ex, 0.02, 0.425);
+        headGroup.add(ep);
+      });
+
+      // Helper to create Articulated Limb with internal bone, joint, and muscle
+      function createArm(side, mMat) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(side * 0.52, 0.4, 0);
+        torsoGroup.add(shoulder);
+
+        const sJoint = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 18), jointMat);
+        shoulder.add(sJoint);
+
+        const upperShell = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.36, 12, 20), suitMat);
+        upperShell.position.set(0, -0.25, 0);
+        shoulder.add(upperShell);
+
+        const upperBone = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.48, 12), boneMat);
+        upperBone.position.set(0, -0.25, 0);
+        shoulder.add(upperBone);
+
+        const biMuscle = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), mMat);
+        biMuscle.position.set(0, -0.24, 0.08);
+        biMuscle.scale.set(0.85, 1.8, 0.85);
+        shoulder.add(biMuscle);
+
+        const elbow = new THREE.Group();
+        elbow.position.set(0, -0.52, 0);
+        shoulder.add(elbow);
+
+        const eJoint = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 18), jointMat);
+        elbow.add(eJoint);
+
+        const foreShell = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.34, 12, 20), skinMat);
+        foreShell.position.set(0, -0.24, 0);
+        elbow.add(foreShell);
+
+        const foreBone = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.45, 12), boneMat);
+        foreBone.position.set(0, -0.24, 0);
+        elbow.add(foreBone);
+
+        return { shoulder: shoulder, elbow: elbow, biMuscle: biMuscle, upperShell: upperShell, foreShell: foreShell };
+      }
+
+      function createLeg(side, mMat) {
+        const hip = new THREE.Group();
+        hip.position.set(side * 0.22, -0.45, 0);
+        torsoGroup.add(hip);
+
+        const hJoint = new THREE.Mesh(new THREE.SphereGeometry(0.15, 18, 18), jointMat);
+        hip.add(hJoint);
+
+        const thighShell = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.42, 12, 20), accentMat);
+        thighShell.position.set(0, -0.32, 0);
+        hip.add(thighShell);
+
+        const thighBone = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.58, 12), boneMat);
+        thighBone.position.set(0, -0.32, 0);
+        hip.add(thighBone);
+
+        const thighMuscle = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), mMat);
+        thighMuscle.position.set(0, -0.3, 0.09);
+        thighMuscle.scale.set(0.9, 1.9, 0.9);
+        hip.add(thighMuscle);
+
+        const knee = new THREE.Group();
+        knee.position.set(0, -0.66, 0);
+        hip.add(knee);
+
+        const kJoint = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 18), jointMat);
+        knee.add(kJoint);
+
+        const shinShell = new THREE.Mesh(new THREE.CapsuleGeometry(0.125, 0.42, 12, 20), accentMat);
+        shinShell.position.set(0, -0.32, 0);
+        knee.add(shinShell);
+
+        const shinBone = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.56, 12), boneMat);
+        shinBone.position.set(0, -0.32, 0);
+        knee.add(shinBone);
+
+        const ankle = new THREE.Group();
+        ankle.position.set(0, -0.64, 0);
+        knee.add(ankle);
+
+        const aJoint = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), jointMat);
+        ankle.add(aJoint);
+
+        const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.22, 12, 16), shoeMat);
+        shoe.rotation.x = Math.PI / 2;
+        shoe.position.set(0, -0.06, 0.1);
+        ankle.add(shoe);
+
+        return { hip: hip, knee: knee, ankle: ankle, thighMuscle: thighMuscle, thighShell: thighShell, shinShell: shinShell };
+      }
+
+      const armL = createArm(-1, muscleMatL);
+      const armR = createArm(1, muscleMatR);
+      const legL = createLeg(-1, muscleMatL);
+      const legR = createLeg(1, muscleMatR);
+
+      // Orbit drag
+      let dragging = false;
+      let prevX = 0;
+      wrap.addEventListener(`pointerdown`, function (e) {
+        dragging = true;
+        prevX = e.clientX;
+      });
+      window.addEventListener(`pointermove`, function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        prevX = e.clientX;
+        charOrbit.rotation.y += dx * 0.012;
+      });
+      window.addEventListener(`pointerup`, function () { dragging = false; });
+
+      motionEngine = {
+        time: 0,
+        setXray: function (on) {
+          suitMat.opacity = on ? 0.24 : 1.0;
+          accentMat.opacity = on ? 0.24 : 1.0;
+          suitMat.depthWrite = !on;
+          accentMat.depthWrite = !on;
+          armL.foreShell.material.transparent = on;
+          armL.foreShell.material.opacity = on ? 0.25 : 1.0;
+        }
+      };
+      motionEngine.setXray(APP_STATE.motionXray);
+
+      const phaseBadge = document.getElementById(`motion-phase-label`);
+
+      function animateMotion() {
+        requestAnimationFrame(animateMotion);
+        if (!APP_STATE.motionPaused) {
+          motionEngine.time += 0.055 * APP_STATE.motionSpeed;
+        }
+        const t = motionEngine.time;
+
+        if (APP_STATE.motionMode === `run`) {
+          const stride = Math.sin(t);
+          const opp = Math.sin(t + Math.PI);
+
+          charRoot.position.y = Math.abs(Math.cos(t)) * 0.22;
+          torsoGroup.rotation.x = 0.18;
+          torsoGroup.rotation.y = stride * 0.12;
+
+          // Legs alternate around hip & knee
+          legL.hip.rotation.x = stride * 0.78;
+          legL.knee.rotation.x = Math.max(0.08, -Math.cos(t) * 0.85 + 0.35);
+          legL.ankle.rotation.x = -stride * 0.25;
+
+          legR.hip.rotation.x = opp * 0.78;
+          legR.knee.rotation.x = Math.max(0.08, -Math.cos(t + Math.PI) * 0.85 + 0.35);
+          legR.ankle.rotation.x = -opp * 0.25;
+
+          // Arms swing opposite legs with bent elbows
+          armL.shoulder.rotation.x = opp * 0.72;
+          armL.elbow.rotation.x = -1.25 - Math.max(0, opp) * 0.35;
+          armR.shoulder.rotation.x = stride * 0.72;
+          armR.elbow.rotation.x = -1.25 - Math.max(0, stride) * 0.35;
+
+          // Muscle glow intensity pulses with push-off contraction
+          const actL = Math.max(0, -stride);
+          const actR = Math.max(0, -opp);
+          muscleMatL.emissiveIntensity = 0.1 + actL * 0.55;
+          muscleMatR.emissiveIntensity = 0.1 + actR * 0.55;
+          legL.thighMuscle.scale.set(0.85 + actL * 0.35, 1.9 - actL * 0.3, 0.85 + actL * 0.35);
+          legR.thighMuscle.scale.set(0.85 + actR * 0.35, 1.9 - actR * 0.3, 0.85 + actR * 0.35);
+
+          if (phaseBadge && Math.floor(t * 2) % 3 === 0) {
+            phaseBadge.textContent = stride > 0 ? `تبديل الخطوة والدفع / Stride & Push-off` : `انثناء الركبة والتوازن / Knee Flex & Balance`;
+          }
+        } else if (APP_STATE.motionMode === `jump`) {
+          const cyc = (t * 0.65) % (Math.PI * 2);
+          const norm = cyc / (Math.PI * 2); // 0..1
+          let yOff = 0;
+          let kneeFlex = 0.1;
+          let hipFlex = 0;
+          let armRaise = 0;
+          let pushAct = 0;
+          let label = `الاستعداد للقفز / Crouch Prep`;
+
+          if (norm < 0.28) {
+            // Crouch prep
+            const k = Math.sin((norm / 0.28) * Math.PI * 0.5);
+            yOff = -0.32 * k;
+            hipFlex = -0.65 * k;
+            kneeFlex = 1.15 * k;
+            armRaise = 0.45 * k;
+            label = `1. انثناء المفاصل للاستعداد / Crouch Preparation`;
+          } else if (norm < 0.45) {
+            // Explosive push off
+            const k = (norm - 0.28) / 0.17;
+            yOff = -0.32 * (1 - k) + 0.55 * k;
+            hipFlex = -0.65 * (1 - k);
+            kneeFlex = 1.15 * (1 - k);
+            armRaise = -2.2 * k;
+            pushAct = 1;
+            label = `2. انقباض عضلات الساق والدفع / Push-Off`;
+          } else if (norm < 0.72) {
+            // Airborne arc
+            const k = (norm - 0.45) / 0.27;
+            yOff = 0.55 + Math.sin(k * Math.PI) * 0.45;
+            kneeFlex = 0.25 * Math.sin(k * Math.PI);
+            armRaise = -2.3;
+            pushAct = 0.6;
+            label = `3. التحليق وبسط المفاصل / Airborne Peak`;
+          } else {
+            // Soft landing
+            const k = (norm - 0.72) / 0.28;
+            const absorb = Math.sin(k * Math.PI);
+            yOff = 0.55 * (1 - k) - 0.22 * absorb;
+            hipFlex = -0.45 * absorb;
+            kneeFlex = 0.85 * absorb;
+            armRaise = -0.5 * (1 - k);
+            label = `4. الهبوط المرن وامتصاص الصدمة / Soft Landing`;
+          }
+
+          charRoot.position.y = yOff;
+          torsoGroup.rotation.x = -hipFlex * 0.35;
+          torsoGroup.rotation.y = 0;
+          legL.hip.rotation.x = hipFlex;
+          legR.hip.rotation.x = hipFlex;
+          legL.knee.rotation.x = kneeFlex;
+          legR.knee.rotation.x = kneeFlex;
+          legL.ankle.rotation.x = -kneeFlex * 0.4;
+          legR.ankle.rotation.x = -kneeFlex * 0.4;
+          armL.shoulder.rotation.x = armRaise;
+          armR.shoulder.rotation.x = armRaise;
+          armL.elbow.rotation.x = -0.45;
+          armR.elbow.rotation.x = -0.45;
+
+          muscleMatL.emissiveIntensity = 0.12 + pushAct * 0.65;
+          muscleMatR.emissiveIntensity = 0.12 + pushAct * 0.65;
+          legL.thighMuscle.scale.set(0.85 + pushAct * 0.4, 1.9 - pushAct * 0.35, 0.85 + pushAct * 0.4);
+          legR.thighMuscle.scale.set(0.85 + pushAct * 0.4, 1.9 - pushAct * 0.35, 0.85 + pushAct * 0.4);
+          if (phaseBadge) phaseBadge.textContent = label;
+        } else {
+          // Idle stance
+          const breath = Math.sin(t * 0.8) * 0.03;
+          charRoot.position.y = breath;
+          torsoGroup.rotation.x = 0;
+          torsoGroup.rotation.y = 0;
+          legL.hip.rotation.x = 0;
+          legR.hip.rotation.x = 0;
+          legL.knee.rotation.x = 0.05;
+          legR.knee.rotation.x = 0.05;
+          legL.ankle.rotation.x = 0;
+          legR.ankle.rotation.x = 0;
+          armL.shoulder.rotation.x = 0;
+          armR.shoulder.rotation.x = 0;
+          armL.elbow.rotation.x = -0.2;
+          armR.elbow.rotation.x = -0.2;
+          muscleMatL.emissiveIntensity = 0.1;
+          muscleMatR.emissiveIntensity = 0.1;
+          if (phaseBadge) phaseBadge.textContent = `توازن واستعداد / Balanced Stance`;
+        }
+
+        renderer.render(scene, camera);
+      }
+      animateMotion();
+    }
+
+    function startMotion2DFallback(wrap, canvas) {
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+      let t = 0;
+      function draw() {
+        requestAnimationFrame(draw);
+        if (!APP_STATE.motionPaused) t += 0.06 * APP_STATE.motionSpeed;
+        canvas.width = wrap.clientWidth || 480;
+        canvas.height = wrap.clientHeight || 380;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        let cy = h * 0.5;
+        if (APP_STATE.motionMode === `jump`) cy -= Math.abs(Math.sin(t * 0.7)) * 65;
+        if (APP_STATE.motionMode === `run`) cy -= Math.abs(Math.cos(t)) * 18;
+
+        ctx.strokeStyle = getToken(`--char-suit`, `#7c52aa`);
+        ctx.lineWidth = 14;
+        ctx.lineCap = `round`;
+        // Torso
+        ctx.beginPath(); ctx.moveTo(cx, cy - 30); ctx.lineTo(cx, cy + 35); ctx.stroke();
+        // Head
+        ctx.fillStyle = getToken(`--skin-shell`, `#ffdcc8`);
+        ctx.beginPath(); ctx.arc(cx, cy - 58, 24, 0, Math.PI * 2); ctx.fill();
+        // Legs
+        const swing = APP_STATE.motionMode === `run` ? Math.sin(t) * 35 : 0;
+        ctx.strokeStyle = getToken(`--char-accent`, `#0096cc`);
+        ctx.beginPath(); ctx.moveTo(cx, cy + 35); ctx.lineTo(cx - 18 + swing, cy + 95); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy + 35); ctx.lineTo(cx + 18 - swing, cy + 95); ctx.stroke();
+      }
+      draw();
+    }
+
+    function setMotionMode(mode) {
+      APP_STATE.motionMode = mode;
+      const btns = document.querySelectorAll(`[data-mmode]`);
+      btns.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b.getAttribute(`data-mmode`) === mode ? `true` : `false`);
+      });
+
+      const guide = document.getElementById(`motion-guide-box`);
+      if (guide) {
+        if (mode === `run`) {
+          guide.innerHTML = `<strong style="color: var(--primary);"><span class="ar-main">كيف يتحرك الجسم أثناء الركض؟</span><span class="en-sub">How Does the Body Move While Running?</span></strong><span class="ar-main">تتناوب عضلات الساقين في الانقباض والارتخاء لدفع الأرض عند مفاصل الورك والركبة والكاحل، بينما تنثني الذراعان عند المرفقين وتتأرجحان عكس الساقين لحفظ التوازن!</span><span class="en-sub">Leg muscles alternate contracting and relaxing to push off at the hip, knee, and ankle joints, while bent arms swing opposite the legs for balance!</span>`;
+        } else if (mode === `jump`) {
+          guide.innerHTML = `<strong style="color: var(--primary);"><span class="ar-main">كيف يتحرك الجسم أثناء القفز؟</span><span class="en-sub">How Does the Body Move While Jumping?</span></strong><span class="ar-main">تنثني الركبتان والوركان أولاً، ثم تنقبض عضلات الساقين بقوة لتبسط المفاصل وتدفع الجسم للأعلى، وتنثني المفاصل بمرونة عند الهبوط لامتصاص الصدمة!</span><span class="en-sub">Knees and hips bend first, then leg muscles contract strongly to extend the joints upward, and joints bend softly on landing to absorb impact!</span>`;
+        } else {
+          guide.innerHTML = `<strong style="color: var(--primary);"><span class="ar-main">الوقوف المتوازن (الاستعداد)</span><span class="en-sub">Balanced Ready Stance</span></strong><span class="ar-main">تدعم العظام الصلبة الجسم في وضع معتدل، وتبقى المفاصل والعضلات المتقابلة مستعدة للانقباض والارتخاء عند بدء أي حركة.</span><span class="en-sub">Rigid bones support the body upright while joints and opposing muscles stay ready to contract and relax at the start of any motion.</span>`;
+        }
+      }
+      saveStateSoon();
+    }
+
+    function setMotionSpeed(val) {
+      APP_STATE.motionSpeed = Number(val);
+      const el = document.getElementById(`motion-speed-readout`);
+      if (el) el.textContent = `${APP_STATE.motionSpeed.toFixed(1)}x`;
+      saveStateSoon();
+    }
+
+    function toggleMotionXray() {
+      APP_STATE.motionXray = !APP_STATE.motionXray;
+      const btn = document.getElementById(`btn-motion-xray`);
+      if (btn) btn.setAttribute(`aria-pressed`, APP_STATE.motionXray ? `true` : `false`);
+      if (motionEngine) motionEngine.setXray(APP_STATE.motionXray);
+      saveStateSoon();
+    }
+
+    function toggleMotionPause() {
+      APP_STATE.motionPaused = !APP_STATE.motionPaused;
+      const btn = document.getElementById(`btn-motion-pause`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, APP_STATE.motionPaused ? `true` : `false`);
+        btn.innerHTML = APP_STATE.motionPaused
+          ? `<span class="ar-main">استئناف الحركة</span><bdi dir="ltr" class="en-inline">Resume</bdi>`
+          : `<span class="ar-main">إيقاف مؤقت</span><bdi dir="ltr" class="en-inline">Pause</bdi>`;
+      }
+    }
+
+    /* ============================================================
+       7. COMPREHENSIVE 10-TYPE INTERACTIVE EXERCISES ENGINE
+       ============================================================ */
+    function renderExercises() {
+      const container = document.getElementById(`exercises-container`);
+      if (!container) return;
+
+      let html = ``;
+
+      // 1. Multiple Choice
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 1 من 10</span><bdi dir="ltr" class="en-inline">Type 1 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">أولاً: اختر الإجابة الصحيحة</span>
+              <span class="en-sub">1. Choose the Correct Answer (Multiple Choice)</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.mcq.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="q-options">
+                    ${q.options.map(function (opt, oIdx) {
+                      let cls = `opt-btn`;
+                      if (saved && saved.choice === oIdx) {
+                        cls += opt.correct ? ` selected-correct` : ` selected-wrong`;
+                      }
+                      return `
+                        <button type="button" class="${cls}" onclick="answerMcq('${q.id}', ${oIdx})">
+                          <span class="ar-main">${opt.ar}</span>
+                          <span class="en-sub" style="font-size: 0.85em;">${opt.en}</span>
+                        </button>
+                      `;
+                    }).join(``)}
+                  </div>
+                  <div class="feedback-box ${saved ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">${q.arExp}</span></strong>
+                    <span class="en-sub">${q.enExp}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 2. True / False with Correction
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 2 من 10</span><bdi dir="ltr" class="en-inline">Type 2 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">ثانياً: ضع علامة صح أم خطأ مع تصحيح الخطأ</span>
+              <span class="en-sub">2. True or False with Correction</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.tf.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="field-group">
+                    <label for="tf-note-${q.id}" class="field-label">
+                      <span><span class="ar-main">اكتب تصحيحك (إن كانت العبارة خاطئة):</span><bdi dir="ltr" class="en-inline">Your correction (if false):</bdi></span>
+                    </label>
+                    <input type="text" id="tf-note-${q.id}" value="${saved && saved.note ? saved.note : ``}" placeholder="اكتب التصحيح هنا... / Write correction..." oninput="saveTextDraft('${q.id}', this.value)">
+                  </div>
+                  <div class="inline-row">
+                    <button type="button" class="btn btn-soft ${saved && saved.choice === true ? (q.isTrue ? `selected-correct` : `selected-wrong`) : ``}" onclick="answerTf('${q.id}', true)">
+                      <span class="ar-main">صواب (صح)</span><bdi dir="ltr" class="en-inline">True</bdi>
+                    </button>
+                    <button type="button" class="btn btn-soft ${saved && saved.choice === false ? (!q.isTrue ? `selected-correct` : `selected-wrong`) : ``}" onclick="answerTf('${q.id}', false)">
+                      <span class="ar-main">خطأ</span><bdi dir="ltr" class="en-inline">False</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${saved && typeof saved.choice === `boolean` ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">${q.arCorrection}</span></strong>
+                    <span class="en-sub">${q.enCorrection}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 3. Give Reasons
+      html += renderWrittenExerciseSection(`3`, `ثالثاً: علل / اذكر السبب`, `3. Give Reasons (Explain Why)`, EXERCISES_DATA.reasons);
+
+      // 4. What Happens When
+      html += renderWrittenExerciseSection(`4`, `رابعاً: ماذا يحدث عند...`, `4. What Happens When...`, EXERCISES_DATA.whathappens);
+
+      // 5. Scientific Term
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 5 من 10</span><bdi dir="ltr" class="en-inline">Type 5 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">خامساً: اكتب المصطلح العلمي المناسب</span>
+              <span class="en-sub">5. Write the Scientific Term</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.term.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="inline-row">
+                    <div class="field-group" style="flex: 1 1 240px;">
+                      <label for="in-${q.id}" class="field-label">
+                        <span><span class="ar-main">المصطلح العلمي:</span><bdi dir="ltr" class="en-inline">Scientific Term:</bdi></span>
+                      </label>
+                      <input type="text" id="in-${q.id}" value="${saved && saved.text ? saved.text : ``}" placeholder="مثال: البايسبس / Biceps...">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="checkTermOrBlank('${q.id}', 'term')">
+                      <span class="ar-main">تحقق</span><bdi dir="ltr" class="en-inline">Check</bdi>
+                    </button>
+                    <button type="button" class="btn btn-quiet" onclick="revealModel('${q.id}')">
+                      <span class="ar-main">الإجابة النموذجية</span><bdi dir="ltr" class="en-inline">Model Answer</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${saved && saved.checked ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">الإجابة النموذجية: ${q.arModel}</span></strong>
+                    <span class="en-sub">Model Answer: ${q.enModel}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 6. Complete the Sentences
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 6 من 10</span><bdi dir="ltr" class="en-inline">Type 6 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">سادساً: أكمل الجمل التالية بالكلمات المناسبة</span>
+              <span class="en-sub">6. Complete the Sentences</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.complete.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arBefore} [ ${q.arBlankLabel} ] ${q.arAfter}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="inline-row">
+                    <div class="field-group" style="flex: 1 1 240px;">
+                      <label for="in-${q.id}" class="field-label">
+                        <span><span class="ar-main">أكمل الفراغ:</span><bdi dir="ltr" class="en-inline">Your completion:</bdi></span>
+                      </label>
+                      <input type="text" id="in-${q.id}" value="${saved && saved.text ? saved.text : ``}" placeholder="اكتب الإجابة هنا... / Type here...">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="checkTermOrBlank('${q.id}', 'complete')">
+                      <span class="ar-main">تحقق</span><bdi dir="ltr" class="en-inline">Check</bdi>
+                    </button>
+                    <button type="button" class="btn btn-quiet" onclick="revealModel('${q.id}')">
+                      <span class="ar-main">الإجابة النموذجية</span><bdi dir="ltr" class="en-inline">Model Answer</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${saved && saved.checked ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">الإجابة النموذجية: ${q.arModel}</span></strong>
+                    <span class="en-sub">Model Answer: ${q.enModel}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 7. Compare Between
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 7 من 10</span><bdi dir="ltr" class="en-inline">Type 7 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">سابعاً: قارن بين... (مع الجداول النموذجية الكاملة)</span>
+              <span class="en-sub">7. Compare Between (Interactive Comparison Tables)</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.compare.map(function (cmp) {
+              const saved = APP_STATE.answers[cmp.id];
+              const isOpen = (saved && saved.revealed) || APP_STATE.showAllModels;
+              return `
+                <article class="q-card" id="card-${cmp.id}">
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                    <div>
+                      <strong><span class="ar-main">${cmp.arTitle}</span></strong>
+                      <span class="en-sub">${cmp.enTitle}</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="markWrittenDone('${cmp.id}')">
+                      <span class="ar-main">${isOpen ? `تم عرض المقارنة` : `اعرض جدول المقارنة النموذجي`}</span>
+                      <bdi dir="ltr" class="en-inline">${isOpen ? `Shown` : `Show Comparison Table`}</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${isOpen ? `model visible` : ``}" id="fb-${cmp.id}" style="overflow-x: auto;">
+                    <table class="styled-table">
+                      <thead>
+                        <tr>
+                          ${cmp.headers.map(function (h) {
+                            return `<th><span class="ar-main">${h.ar}</span><span class="en-sub">${h.en}</span></th>`;
+                          }).join(``)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${cmp.rows.map(function (r) {
+                          return `<tr>${r.map(function (c) {
+                            return `<td><span class="ar-main">${c.ar}</span><span class="en-sub">${c.en}</span></td>`;
+                          }).join(``)}</tr>`;
+                        }).join(``)}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 8. Odd Word Out
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 8 من 10</span><bdi dir="ltr" class="en-inline">Type 8 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">ثامناً: استخرج الكلمة الشاذة مع ذكر السبب</span>
+              <span class="en-sub">8. Find the Odd Word Out &amp; Explain</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.odd.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="q-options">
+                    ${q.words.map(function (w, wIdx) {
+                      let cls = `opt-btn`;
+                      if (saved && saved.choice === wIdx) {
+                        cls += w.odd ? ` selected-correct` : ` selected-wrong`;
+                      }
+                      return `
+                        <button type="button" class="${cls}" onclick="answerOdd('${q.id}', ${wIdx})">
+                          <span class="ar-main">${w.ar}</span>
+                          <span class="en-sub" style="font-size: 0.85em;">${w.en}</span>
+                        </button>
+                      `;
+                    }).join(``)}
+                  </div>
+                  <div class="feedback-box ${saved ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">${q.arExp}</span></strong>
+                    <span class="en-sub">${q.enExp}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 9. Identify the Number
+      html += `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع 9 من 10</span><bdi dir="ltr" class="en-inline">Type 9 of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">تاسعاً: حدد العدد الصحيح</span>
+              <span class="en-sub">9. Identify the Number</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${EXERCISES_DATA.count.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="inline-row">
+                    <div class="field-group" style="max-width: 180px;">
+                      <label for="in-${q.id}" class="field-label">
+                        <span><span class="ar-main">العدد:</span><bdi dir="ltr" class="en-inline">Number:</bdi></span>
+                      </label>
+                      <input type="number" id="in-${q.id}" value="${saved && typeof saved.val !== `undefined` ? saved.val : ``}" placeholder="0">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="checkCount('${q.id}')">
+                      <span class="ar-main">تحقق</span><bdi dir="ltr" class="en-inline">Check</bdi>
+                    </button>
+                    <button type="button" class="btn btn-quiet" onclick="revealModel('${q.id}')">
+                      <span class="ar-main">الإجابة النموذجية</span><bdi dir="ltr" class="en-inline">Model Answer</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${saved && saved.checked ? (saved.correct ? `ok visible` : `bad visible`) : (APP_STATE.showAllModels ? `model visible` : ``)}" id="fb-${q.id}">
+                    <strong><span class="ar-main">${q.arExp}</span></strong>
+                    <span class="en-sub">${q.enExp}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+
+      // 10. Essay Questions
+      html += renderWrittenExerciseSection(`10`, `عاشراً: الأسئلة المقالية الشاملة`, `10. Comprehensive Essay Questions`, EXERCISES_DATA.essay);
+
+      container.innerHTML = html;
+      updateKPIs();
+    }
+
+    function renderWrittenExerciseSection(numStr, arHeading, enHeading, items) {
+      return `
+        <section class="exercise-section">
+          <div>
+            <span class="kicker"><span class="ar-main">النوع ${numStr} من 10</span><bdi dir="ltr" class="en-inline">Type ${numStr} of 10</bdi></span>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">
+              <span class="ar-main">${arHeading}</span>
+              <span class="en-sub">${enHeading}</span>
+            </h3>
+          </div>
+          <div class="q-list">
+            ${items.map(function (q, idx) {
+              const saved = APP_STATE.answers[q.id];
+              const isShown = (saved && saved.revealed) || APP_STATE.showAllModels;
+              return `
+                <article class="q-card" id="card-${q.id}">
+                  <div>
+                    <strong>${idx + 1}. <span class="ar-main">${q.arQ}</span></strong>
+                    <span class="en-sub">${idx + 1}. ${q.enQ}</span>
+                  </div>
+                  <div class="field-group">
+                    <label for="ta-${q.id}" class="field-label">
+                      <span><span class="ar-main">إجابتك:</span><bdi dir="ltr" class="en-inline">Your Answer:</bdi></span>
+                    </label>
+                    <textarea id="ta-${q.id}" placeholder="اكتب إجابتك ثم قارنها بالإجابة النموذجية... / Write your answer then compare..." oninput="saveTextDraft('${q.id}', this.value)">${saved && saved.note ? saved.note : ``}</textarea>
+                  </div>
+                  <div class="inline-row">
+                    <button type="button" class="btn btn-primary" onclick="markWrittenDone('${q.id}')">
+                      <span class="ar-main">عرض الإجابة النموذجية وتقييم نفسي</span>
+                      <bdi dir="ltr" class="en-inline">Show Model Answer</bdi>
+                    </button>
+                  </div>
+                  <div class="feedback-box ${isShown ? `model visible` : ``}" id="fb-${q.id}">
+                    <strong>
+                      <span class="ar-main">الإجابة النموذجية:</span>
+                      <bdi dir="ltr" class="en-inline">Model Answer:</bdi>
+                    </strong>
+                    <span class="ar-main" style="white-space: pre-line;">${q.arModel}</span>
+                    <span class="en-sub" style="white-space: pre-line;">${q.enModel}</span>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+    }
+
+    function answerMcq(qId, optIdx) {
+      const q = EXERCISES_DATA.mcq.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const isOk = Boolean(q.options[optIdx] && q.options[optIdx].correct);
+      APP_STATE.answers[qId] = { choice: optIdx, correct: isOk, done: true };
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function answerTf(qId, val) {
+      const q = EXERCISES_DATA.tf.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const prev = APP_STATE.answers[qId] || {};
+      const isOk = (q.isTrue === val);
+      APP_STATE.answers[qId] = { choice: val, correct: isOk, note: prev.note || ``, done: true };
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function answerOdd(qId, wIdx) {
+      const q = EXERCISES_DATA.odd.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const isOk = Boolean(q.words[wIdx] && q.words[wIdx].odd);
+      APP_STATE.answers[qId] = { choice: wIdx, correct: isOk, done: true };
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function saveTextDraft(qId, val) {
+      const prev = APP_STATE.answers[qId] || {};
+      prev.note = val;
+      APP_STATE.answers[qId] = prev;
+      saveStateSoon();
+    }
+
+    function checkTermOrBlank(qId, type) {
+      const list = type === `term` ? EXERCISES_DATA.term : EXERCISES_DATA.complete;
+      const q = list.find(function (item) { return item.id === qId; });
+      const input = document.getElementById(`in-${qId}`);
+      if (!q || !input) return;
+      const val = input.value.trim().toLowerCase();
+      const isOk = q.accepted.some(function (acc) {
+        return val === acc.toLowerCase() || (val.length >= 3 && val.includes(acc.toLowerCase()));
+      });
+      APP_STATE.answers[qId] = { text: input.value, checked: true, correct: isOk, done: true };
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function checkCount(qId) {
+      const q = EXERCISES_DATA.count.find(function (item) { return item.id === qId; });
+      const input = document.getElementById(`in-${qId}`);
+      if (!q || !input) return;
+      const num = Number(input.value);
+      const isOk = input.value.trim() !== `` && num === q.answer;
+      APP_STATE.answers[qId] = { val: input.value, checked: true, correct: isOk, done: true };
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function revealModel(qId) {
+      const fb = document.getElementById(`fb-${qId}`);
+      if (fb) {
+        fb.classList.add(`visible`, `model`);
+      }
+      const prev = APP_STATE.answers[qId] || {};
+      prev.revealed = true;
+      prev.done = true;
+      APP_STATE.answers[qId] = prev;
+      saveStateSoon();
+      updateKPIs();
+    }
+
+    function markWrittenDone(qId) {
+      const prev = APP_STATE.answers[qId] || {};
+      prev.revealed = true;
+      prev.correct = true;
+      prev.done = true;
+      APP_STATE.answers[qId] = prev;
+      saveStateSoon();
+      renderExercises();
+    }
+
+    function toggleAllModelAnswers() {
+      APP_STATE.showAllModels = !APP_STATE.showAllModels;
+      const btn = document.getElementById(`btn-toggle-all-models`);
+      if (btn) {
+        btn.innerHTML = APP_STATE.showAllModels
+          ? `<i data-lucide="eye-off" aria-hidden="true"></i><span class="ar-main">إخفاء الإجابات غير المحلولة</span><bdi dir="ltr" class="en-inline">Hide Unanswered Models</bdi>`
+          : `<i data-lucide="eye" aria-hidden="true"></i><span class="ar-main">عرض جميع الإجابات النموذجية</span><bdi dir="ltr" class="en-inline">Show All Model Answers</bdi>`;
+      }
+      renderExercises();
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span class="ar-main">اضغط مجدداً للتأكيد</span><bdi dir="ltr" class="en-inline">Click again to reset</bdi>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span class="ar-main">إعادة ضبط التقدم</span><bdi dir="ltr" class="en-inline">Reset Progress</bdi>`;
+            if (typeof lucide !== `undefined`) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      APP_STATE.answers = {};
+      APP_STATE.showAllModels = false;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span class="ar-main">إعادة ضبط التقدم</span><bdi dir="ltr" class="en-inline">Reset Progress</bdi>`;
+      saveStateSoon();
+      renderExercises();
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function updateKPIs() {
+      const total =
+        EXERCISES_DATA.mcq.length +
+        EXERCISES_DATA.tf.length +
+        EXERCISES_DATA.reasons.length +
+        EXERCISES_DATA.whathappens.length +
+        EXERCISES_DATA.term.length +
+        EXERCISES_DATA.complete.length +
+        EXERCISES_DATA.compare.length +
+        EXERCISES_DATA.odd.length +
+        EXERCISES_DATA.count.length +
+        EXERCISES_DATA.essay.length;
+
+      let completed = 0;
+      let score = 0;
+      Object.keys(APP_STATE.answers).forEach(function (k) {
+        const a = APP_STATE.answers[k];
+        if (a && a.done) completed++;
+        if (a && a.correct) score++;
+      });
+
+      const compEl = document.getElementById(`kpi-completed`);
+      const scoreEl = document.getElementById(`kpi-score`);
+      if (compEl) compEl.textContent = `${completed} / ${total}`;
+      if (scoreEl) scoreEl.textContent = `${score}`;
+    }
+
+    /* ============================================================
+       8. INITIALIZATION & LIFECYCLE
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreAppState(saved);
+        }
+      } catch (e) {}
+
+      setLanguageMode(APP_STATE.langMode);
+      renderGlossary();
+      selectDiagramPart(APP_STATE.diagramPart);
+      renderExercises();
+
+      const armSlider = document.getElementById(`arm-slider`);
+      if (armSlider) armSlider.value = APP_STATE.armAngle;
+      updateArmUI(APP_STATE.armAngle);
+
+      const speedSlider = document.getElementById(`motion-speed-slider`);
+      if (speedSlider) speedSlider.value = APP_STATE.motionSpeed;
+      setMotionSpeed(APP_STATE.motionSpeed);
+      setMotionMode(APP_STATE.motionMode);
+
+      const xrayBtn = document.getElementById(`btn-motion-xray`);
+      if (xrayBtn) xrayBtn.setAttribute(`aria-pressed`, APP_STATE.motionXray ? `true` : `false`);
+
+      initArm3D();
+      initMotion3D();
+
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
